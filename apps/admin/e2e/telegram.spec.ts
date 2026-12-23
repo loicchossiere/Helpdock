@@ -126,7 +126,7 @@ test.describe('Channels › Telegram', () => {
  * text for both languages, shown as the contact will see it.
  */
 test.describe('Channels › Telegram › the language prompt', () => {
-  const CATALOG_PROMPT = 'Choose your language · اختر لغتك';
+  const CATALOG_PROMPT = 'Choose your language · اختر لغتك · Choisissez votre langue';
   const OWN_PROMPT = 'Acme support: pick a language · اختر لغتك';
 
   const openBot = async (page: Page, locale: 'en' | 'ar', username: string) => {

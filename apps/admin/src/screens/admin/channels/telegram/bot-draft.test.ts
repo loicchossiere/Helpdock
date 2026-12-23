@@ -54,14 +54,16 @@ describe('the Telegram bot draft', () => {
   it('shows the catalog’s prompt for a bot without one, and the bot’s own when it has one', async () => {
     const own = { ...(await bot()), languagePrompt: 'Pick a language · اختر لغتك' };
 
-    expect(draftFromBot(await bot()).languagePrompt).toBe('Choose your language · اختر لغتك');
+    expect(draftFromBot(await bot()).languagePrompt).toBe(
+      'Choose your language · اختر لغتك · Choisissez votre langue',
+    );
     expect(draftFromBot(own).languagePrompt).toBe('Pick a language · اختر لغتك');
   });
 
   it.each([
     ['a typed prompt, trimmed', '  Pick a language · اختر لغتك ', 'Pick a language · اختر لغتك'],
     ['nothing', '   ', null],
-    ['the catalog’s own text', 'Choose your language · اختر لغتك', null],
+    ['the catalog’s own text', 'Choose your language · اختر لغتك · Choisissez votre langue', null],
   ])('sends %s as the language prompt', async (_case, typed, sent) => {
     const checked = validateDraft(
       { ...draftFromBot(await bot()), languagePrompt: typed },
