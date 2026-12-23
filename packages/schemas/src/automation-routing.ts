@@ -98,7 +98,7 @@ export const ROUTING_TEST_NAME_MAX = 200;
 export const ROUTING_TEST_SUBJECT_MAX = 500;
 export const ROUTING_TEST_MESSAGE_MAX = 10_000;
 
-export const routingTestLanguageSchema = z.enum(['auto', 'en', 'ar']);
+export const routingTestLanguageSchema = z.enum(['auto', 'en', 'ar', 'fr']);
 export type RoutingTestLanguage = z.infer<typeof routingTestLanguageSchema>;
 
 export const routingTestRequestSchema = z

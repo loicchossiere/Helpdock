@@ -632,7 +632,7 @@ function StatusNames({
   children,
 }: {
   readonly status: TicketStatus;
-  readonly locale: 'en' | 'ar';
+  readonly locale: 'en' | 'ar' | 'fr';
   readonly children: (primary: string) => ReactNode;
 }): ReactNode {
   const tokens = useSemanticTokens();

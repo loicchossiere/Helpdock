@@ -159,7 +159,11 @@ export class MockAssistApi implements AssistApi {
     };
   }
 
-  async summarize(_brandId: string, ticketId: string, locale: 'en' | 'ar'): Promise<SummaryResult> {
+  async summarize(
+    _brandId: string,
+    ticketId: string,
+    locale: 'en' | 'ar' | 'fr',
+  ): Promise<SummaryResult> {
     this.#called('summarize', { ticketId, locale });
     return {
       points:
@@ -243,7 +247,7 @@ export class MockAssistApi implements AssistApi {
   async draftArticle(
     brandId: string,
     ticketId: string,
-    locale: 'en' | 'ar',
+    locale: 'en' | 'ar' | 'fr',
   ): Promise<DraftArticleResult> {
     this.#called('draftArticle', { ticketId, locale });
     if ((await this.#ticket(brandId, ticketId))?.status.systemState !== 'closed') {

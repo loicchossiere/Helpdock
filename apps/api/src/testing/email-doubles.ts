@@ -74,7 +74,7 @@ export class FakeEmailRepository {
   saved: Record<string, unknown>[] = [];
   failures: { id: string; attempts: number; error: string; dead: boolean }[] = [];
   signatures = new Map<string, { en: string | null; ar: string | null }>();
-  users = new Map<string, { name: string; email: string; locale: 'en' | 'ar' }>();
+  users = new Map<string, { name: string; email: string; locale: 'en' | 'ar' | 'fr' }>();
   /** What a person set for customers (M14-12), beside the signature in `signatures`. */
   profiles = new Map<string, Partial<EmailAuthor>>();
   departments = new Set<string>([BILLING]);

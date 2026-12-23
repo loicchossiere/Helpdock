@@ -1,10 +1,11 @@
 import ar from '@helpdock/i18n/locales/ar/widget.json';
 import en from '@helpdock/i18n/locales/en/widget.json';
+import fr from '@helpdock/i18n/locales/fr/widget.json';
 import type { WidgetLocale } from '../transport/types.js';
 import { type Catalog, createTranslator, type Translate } from './translator.js';
 
-/** Both catalogs are bundled: first paint in either language needs no second request. */
-const CATALOGS: Record<WidgetLocale, Catalog> = { en, ar };
+/** Every catalog is bundled: first paint in any language needs no second request. */
+const CATALOGS: Record<WidgetLocale, Catalog> = { en, ar, fr };
 
 export function translatorFor(locale: WidgetLocale): Translate {
   return createTranslator(CATALOGS[locale], locale);
@@ -20,5 +21,5 @@ export function pickLocale(
   fallback: WidgetLocale,
 ): WidgetLocale {
   const language = (requested ?? '').toLowerCase().split('-')[0];
-  return language === 'en' || language === 'ar' ? language : fallback;
+  return language === 'en' || language === 'ar' || language === 'fr' ? language : fallback;
 }

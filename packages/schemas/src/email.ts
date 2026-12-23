@@ -118,6 +118,7 @@ export type AutoReplyTemplate = z.infer<typeof autoReplyTemplateSchema>;
 export const autoReplyTemplatesSchema = z.object({
   en: autoReplyTemplateSchema,
   ar: autoReplyTemplateSchema,
+  fr: autoReplyTemplateSchema.optional(),
 });
 export type AutoReplyTemplates = z.infer<typeof autoReplyTemplatesSchema>;
 

@@ -19,7 +19,7 @@ import { useSemanticTokens } from '../../../app/tokens.js';
 export interface TranscriptsValue {
   transcriptOf(attachmentId: string): Transcript | undefined;
   /** The transcript in the other language, or a rejection the caller reports. */
-  translate(attachmentId: string, target: 'en' | 'ar'): Promise<string>;
+  translate(attachmentId: string, target: 'en' | 'ar' | 'fr'): Promise<string>;
 }
 
 const TranscriptsContext = createContext<TranscriptsValue | null>(null);

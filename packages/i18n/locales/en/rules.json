@@ -472,7 +472,8 @@
       "languages": {
         "auto": "Language: auto",
         "en": "English",
-        "ar": "العربية"
+        "ar": "العربية",
+        "fr": "Français"
       },
       "run": "Run test",
       "failed": "The test could not run. Try again.",

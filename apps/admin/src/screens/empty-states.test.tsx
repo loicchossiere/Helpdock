@@ -128,7 +128,7 @@ describe('Help center', () => {
 
     await waitFor(() => {
       expect(create).toHaveBeenCalledWith(expect.any(String), {
-        names: { en: 'Payments', ar: '' },
+        names: { en: 'Payments', ar: '', fr: '' },
       });
     });
     expect(await screen.findByText('Category "Payments" created')).toBeInTheDocument();

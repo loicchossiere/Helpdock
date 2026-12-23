@@ -44,7 +44,7 @@ function Toggle({
 
 export interface TranslationFact {
   /** The language the message was written in. */
-  readonly from: 'en' | 'ar';
+  readonly from: 'en' | 'ar' | 'fr';
   /** `none` until translated; then the translation, or the original by "Show original". */
   readonly state: 'none' | 'translated' | 'original';
   readonly busy: boolean;
@@ -158,7 +158,7 @@ export function TranslatedText({
   locale,
 }: {
   readonly text: string;
-  readonly locale: 'en' | 'ar';
+  readonly locale: 'en' | 'ar' | 'fr';
 }): ReactNode {
   return (
     <Box

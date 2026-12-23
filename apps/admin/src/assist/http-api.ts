@@ -58,7 +58,11 @@ export class HttpAssistApi implements AssistApi {
     );
   }
 
-  async summarize(brandId: string, ticketId: string, locale: 'en' | 'ar'): Promise<SummaryResult> {
+  async summarize(
+    brandId: string,
+    ticketId: string,
+    locale: 'en' | 'ar' | 'fr',
+  ): Promise<SummaryResult> {
     return summaryResultSchema.parse(
       await this.#transport.request('POST', this.#assist(brandId, ticketId, 'summarize'), {
         locale,
@@ -109,7 +113,7 @@ export class HttpAssistApi implements AssistApi {
   async draftArticle(
     brandId: string,
     ticketId: string,
-    locale: 'en' | 'ar',
+    locale: 'en' | 'ar' | 'fr',
   ): Promise<DraftArticleResult> {
     return draftArticleResultSchema.parse(
       await this.#transport.request('POST', this.#assist(brandId, ticketId, 'draft-article'), {

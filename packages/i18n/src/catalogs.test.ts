@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { createI18n } from './index.js';
-import { NAMESPACES, SUPPORTED_LNGS } from './resources.js';
+import { ADMIN_LNGS, NAMESPACES } from './resources.js';
 
 const localesDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../locales');
 
@@ -61,7 +61,7 @@ const formsFor = (keys: Iterable<string>, base: string): string[] =>
     .sort();
 
 const catalogs = new Map<string, Map<string, string>>();
-for (const locale of SUPPORTED_LNGS) {
+for (const locale of ADMIN_LNGS) {
   for (const namespace of NAMESPACES) {
     catalogs.set(`${locale}/${namespace}`, await readCatalog(locale, namespace));
   }
@@ -77,7 +77,7 @@ const keysOf = (locale: string, namespace: string): Map<string, string> => {
 };
 
 describe('catalog files', () => {
-  it.each(SUPPORTED_LNGS)('%s has exactly the declared namespaces', async (locale) => {
+  it.each(ADMIN_LNGS)('%s has exactly the declared namespaces', async (locale) => {
     const files = (await readdir(path.join(localesDir, locale))).sort();
 
     expect(files).toEqual([...NAMESPACES].map((namespace) => `${namespace}.json`).sort());
@@ -95,7 +95,7 @@ describe.each(NAMESPACES)('%s namespace', (namespace) => {
     expect(baseKeys(ar)).toEqual(baseKeys(en));
   });
 
-  it.each(SUPPORTED_LNGS)('has no empty string in %s', (locale) => {
+  it.each(ADMIN_LNGS)('has no empty string in %s', (locale) => {
     const empty = [...keysOf(locale, namespace)]
       .filter(([, text]) => text.trim() === '')
       .map(([key]) => key);
@@ -151,7 +151,7 @@ describe.each(NAMESPACES)('%s namespace', (namespace) => {
 });
 
 // #343: the call sites pass only `count`, so any other placeholder would print raw.
-it.each(SUPPORTED_LNGS)('interpolates nothing but count in the %s sign-in wait', (locale) => {
+it.each(ADMIN_LNGS)('interpolates nothing but count in the %s sign-in wait', (locale) => {
   const catalog = keysOf(locale, 'auth');
   for (const form of formsFor(catalog.keys(), 'signIn.rateLimited')) {
     const text = catalog.get(`signIn.rateLimited_${form}`) ?? '';
@@ -227,11 +227,11 @@ it.each([
 });
 
 /**
- * ADR 0047 §5: a locale outside SUPPORTED_LNGS may be partial and fall back
+ * ADR 0047 §5: a locale outside ADMIN_LNGS may be partial and fall back
  * key by key to English, but what it does carry must be safe to ship.
  */
 const PARTIAL_LOCALES = (await readdir(localesDir)).filter(
-  (locale) => !(SUPPORTED_LNGS as readonly string[]).includes(locale),
+  (locale) => !(ADMIN_LNGS as readonly string[]).includes(locale),
 );
 
 describe.each(PARTIAL_LOCALES)('the partial %s catalogs', (locale) => {
@@ -271,6 +271,28 @@ describe.each(PARTIAL_LOCALES)('the partial %s catalogs', (locale) => {
       }
     },
   );
+});
+
+/** Every page, message and email a customer can get is complete in French. */
+describe.each([
+  'csat',
+  'email',
+  'hcSite',
+  'meta',
+  'telegram',
+  'ticket',
+  'unsubscribe',
+  'webform',
+  'widget',
+])('the French %s catalog', (namespace) => {
+  it('has a French string for every English key', async () => {
+    const french = new Set([...(await readCatalog('fr', namespace)).keys()].map(baseKey));
+    const missing = [...keysOf('en', namespace).keys()]
+      .map(baseKey)
+      .filter((key) => !french.has(key));
+
+    expect(missing).toEqual([]);
+  });
 });
 
 describe('the customer portal copy (M21-02)', () => {

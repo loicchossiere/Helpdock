@@ -8,11 +8,12 @@ import { Field } from '../../ui/field.tsx';
 export interface Names {
   readonly en: string;
   readonly ar: string;
+  readonly fr?: string | undefined;
 }
 
 /**
- * Naming a new category or section: an English and an Arabic name in the
- * DESIGN §6.4 Dialog. One of the two is enough; the other language falls back
+ * Naming a new category or section: a name per language in the
+ * DESIGN §6.4 Dialog. One is enough; the other languages fall back
  * to it on the help center, as a missing translation does.
  */
 export function NamesDialog({
@@ -33,11 +34,12 @@ export function NamesDialog({
   const t = useT();
   const enId = useId();
   const arId = useId();
-  const [names, setNames] = useState<Names>({ en: '', ar: '' });
-  const empty = names.en.trim() === '' && names.ar.trim() === '';
+  const frId = useId();
+  const [names, setNames] = useState<Names>({ en: '', ar: '', fr: '' });
+  const empty = [names.en, names.ar, names.fr ?? ''].every((name) => name.trim() === '');
 
   const close = (): void => {
-    setNames({ en: '', ar: '' });
+    setNames({ en: '', ar: '', fr: '' });
     onClose();
   };
 
@@ -51,8 +53,8 @@ export function NamesDialog({
       confirmDisabled={empty}
       onClose={close}
       onConfirm={() => {
-        onSubmit({ en: names.en.trim(), ar: names.ar.trim() });
-        setNames({ en: '', ar: '' });
+        onSubmit({ en: names.en.trim(), ar: names.ar.trim(), fr: names.fr?.trim() ?? '' });
+        setNames({ en: '', ar: '', fr: '' });
       }}
     >
       <Field id={enId} label={t('helpCenter:tree.dialog.english')}>
@@ -76,6 +78,17 @@ export function NamesDialog({
             setNames({ ...names, ar: event.target.value });
           }}
           slotProps={{ htmlInput: { maxLength: HC_NAME_MAX, lang: 'ar', dir: 'rtl' } }}
+        />
+      </Field>
+      <Field id={frId} label={t('helpCenter:tree.dialog.french')}>
+        <TextField
+          id={frId}
+          size="small"
+          value={names.fr ?? ''}
+          onChange={(event) => {
+            setNames({ ...names, fr: event.target.value });
+          }}
+          slotProps={{ htmlInput: { maxLength: HC_NAME_MAX, lang: 'fr', dir: 'ltr' } }}
         />
       </Field>
     </ConfirmDialog>

@@ -73,6 +73,7 @@ export const languageKeyboard = (): InlineKeyboardMarkup => ({
     [
       { text: 'English', callback_data: 'lang:en' },
       { text: 'العربية', callback_data: 'lang:ar' },
+      { text: 'Français', callback_data: 'lang:fr' },
     ],
   ],
 });

@@ -37,7 +37,7 @@ export const telegramNoticeEventSchema = z.object({
   botId: z.uuid(),
   chatId: z.string().min(1).max(32),
   notice: telegramNoticeKindSchema,
-  locale: z.enum(['en', 'ar']),
+  locale: z.enum(['en', 'ar', 'fr']),
   callbackQueryId: z.string().min(1).max(128).optional(),
   /** The language prompt a `language_set` press was under, so the job can take its buttons away. */
   promptMessageId: z.string().min(1).max(32).optional(),

@@ -58,10 +58,30 @@ import enUnsubscribe from '../locales/en/unsubscribe.json' with { type: 'json' }
 import enWebform from '../locales/en/webform.json' with { type: 'json' };
 import enWidget from '../locales/en/widget.json' with { type: 'json' };
 import enWizard from '../locales/en/wizard.json' with { type: 'json' };
+import frCsat from '../locales/fr/csat.json' with { type: 'json' };
+import frEmail from '../locales/fr/email.json' with { type: 'json' };
+import frHcSite from '../locales/fr/hcSite.json' with { type: 'json' };
+import frMeta from '../locales/fr/meta.json' with { type: 'json' };
+import frTelegram from '../locales/fr/telegram.json' with { type: 'json' };
+import frTicket from '../locales/fr/ticket.json' with { type: 'json' };
+import frUnsubscribe from '../locales/fr/unsubscribe.json' with { type: 'json' };
+import frWebform from '../locales/fr/webform.json' with { type: 'json' };
+import frWidget from '../locales/fr/widget.json' with { type: 'json' };
 
 /** DESIGN §7 and REQUIREMENTS: English and Modern Standard Arabic in v1. */
-export const SUPPORTED_LNGS = ['en', 'ar'] as const;
+export const SUPPORTED_LNGS = ['en', 'ar', 'fr'] as const;
 export type Locale = (typeof SUPPORTED_LNGS)[number];
+
+/** Each language in its own words, for the switchers. */
+export const LANGUAGE_NAMES: Readonly<Record<Locale, string>> = {
+  en: 'English',
+  ar: 'العربية',
+  fr: 'Français',
+};
+
+/** Languages the admin app itself is translated into; French covers the customer surfaces only. */
+export const ADMIN_LNGS = ['en', 'ar'] as const satisfies readonly Locale[];
+export type AdminLocale = (typeof ADMIN_LNGS)[number];
 
 export const FALLBACK_LNG = 'en' as const;
 
@@ -186,6 +206,18 @@ export const resources = {
     developers: arDevelopers,
     meta: arMeta,
     unsubscribe: arUnsubscribe,
+  },
+  // Customer-facing namespaces only: i18next falls back to English for the rest.
+  fr: {
+    csat: frCsat,
+    email: frEmail,
+    hcSite: frHcSite,
+    meta: frMeta,
+    telegram: frTelegram,
+    ticket: frTicket,
+    unsubscribe: frUnsubscribe,
+    webform: frWebform,
+    widget: frWidget,
   },
 };
 

@@ -174,7 +174,7 @@ export const widgetConversationHoursSchema = widgetAvailabilitySchema.pick({
 });
 export type WidgetConversationHours = z.infer<typeof widgetConversationHoursSchema>;
 
-export const widgetLocaleSchema = z.enum(['en', 'ar']);
+export const widgetLocaleSchema = z.enum(['en', 'ar', 'fr']);
 export type WidgetLocale = z.infer<typeof widgetLocaleSchema>;
 
 /** `?locale=`: the language the greeting and the field labels come back in. */

@@ -38,9 +38,11 @@ describe('the language prompt (M6-04)', () => {
   });
 
   it('is the catalog’s when the bot has none, or only blanks', () => {
-    expect(languagePromptText(bot({}))).toBe('Choose your language · اختر لغتك');
+    expect(languagePromptText(bot({}))).toBe(
+      'Choose your language · اختر لغتك · Choisissez votre langue',
+    );
     expect(languagePromptText(bot({ languagePrompt: '   ' }))).toBe(
-      'Choose your language · اختر لغتك',
+      'Choose your language · اختر لغتك · Choisissez votre langue',
     );
   });
 });

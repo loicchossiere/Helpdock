@@ -816,7 +816,8 @@
     },
     "languages": {
       "en": "English",
-      "ar": "Arabic"
+      "ar": "Arabic",
+      "fr": "French"
     }
   },
   "meta": {
@@ -993,7 +994,8 @@
     "redactedBeforeAi_other": "{{count}} items redacted before AI",
     "languages": {
       "en": "English",
-      "ar": "Arabic"
+      "ar": "Arabic",
+      "fr": "French"
     },
     "tones": {
       "friendlier": "Friendlier",

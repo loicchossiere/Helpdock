@@ -18,7 +18,7 @@ import { and, eq, inArray, sql } from 'drizzle-orm';
 export interface WidgetBrand {
   readonly id: string;
   readonly name: string;
-  readonly defaultLocale: 'en' | 'ar';
+  readonly defaultLocale: 'en' | 'ar' | 'fr';
   readonly timezone: string;
   readonly status: 'active' | 'deleting' | 'deleted';
   /** `brands.settings.contentPolicy`, unparsed (M1-10). */

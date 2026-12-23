@@ -254,7 +254,11 @@ export class HelpCenterSite {
           ? plain(404, 'Not found')
           : text(
               200,
-              sitemapXml(await this.#deps.content.sitemap(where.brandId), where.seo, ['en', 'ar']),
+              sitemapXml(await this.#deps.content.sitemap(where.brandId), where.seo, [
+                'en',
+                'ar',
+                'fr',
+              ]),
               'application/xml',
             );
       case 'root':

@@ -43,7 +43,7 @@ import { useTicketingAction, useTicketingReport } from './use-ticketing-action.j
 
 const nameIn = (
   department: Pick<DepartmentAssignment, 'name' | 'nameAr'>,
-  locale: 'en' | 'ar',
+  locale: 'en' | 'ar' | 'fr',
 ): string => (locale === 'ar' && department.nameAr !== null ? department.nameAr : department.name);
 
 export function AssignmentTab(): ReactNode {

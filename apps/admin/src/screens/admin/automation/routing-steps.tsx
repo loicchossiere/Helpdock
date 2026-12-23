@@ -29,8 +29,10 @@ import type { RuleText } from './rule-text.js';
 
 type Translate = ReturnType<typeof useT>;
 
-export const departmentName = (department: RoutingDepartmentRef, locale: 'en' | 'ar'): string =>
-  locale === 'ar' && department.nameAr ? department.nameAr : department.name;
+export const departmentName = (
+  department: RoutingDepartmentRef,
+  locale: 'en' | 'ar' | 'fr',
+): string => (locale === 'ar' && department.nameAr ? department.nameAr : department.name);
 
 /** The door as the steps and the test's select name it. */
 export const doorName = (
@@ -163,7 +165,11 @@ function Row({
   );
 }
 
-const departmentOf = (t: Translate, door: RoutingEntryPoint, locale: 'en' | 'ar'): string => {
+const departmentOf = (
+  t: Translate,
+  door: RoutingEntryPoint,
+  locale: 'en' | 'ar' | 'fr',
+): string => {
   if (door.department === null) {
     return t('rules:routing.department.namedByApi');
   }

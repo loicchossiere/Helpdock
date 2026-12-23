@@ -32,14 +32,14 @@ import {
 const BRAND = '0192c3f0-1a2b-7c3d-8e4f-0000000000b1';
 const BASE = `/hc/${BRAND}`;
 
-const test = base.extend<{ pageLocale: 'en' | 'ar' }>({
+const test = base.extend<{ pageLocale: 'en' | 'ar' | 'fr' }>({
   pageLocale: ['en', { option: true }],
 });
 
 test.use({ reducedMotion: 'reduce', baseURL: HELP_CENTER_PORTAL_URL });
 test.describe.configure({ mode: 'serial' });
 
-const strings = (locale: 'en' | 'ar') => {
+const strings = (locale: 'en' | 'ar' | 'fr') => {
   const t = createI18n({ lng: locale }).getFixedT(locale, 'hcSite');
   return (key: string, options?: Record<string, unknown>): string =>
     (t as unknown as (key: string, options?: Record<string, unknown>) => string)(key, options);

@@ -37,7 +37,7 @@ export interface BatchEmailInput {
 }
 
 /** Latin digits in both languages, as every artboard writes times. */
-const FORMAT_TAG: Record<Locale, string> = { en: 'en-GB', ar: 'ar-u-nu-latn' };
+const FORMAT_TAG: Record<Locale, string> = { en: 'en-GB', ar: 'ar-u-nu-latn', fr: 'fr-FR' };
 
 const formatter =
   (options: Intl.DateTimeFormatOptions) =>

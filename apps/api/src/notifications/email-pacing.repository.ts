@@ -69,7 +69,7 @@ export interface BatchItemRow extends BatchItem {
 export interface Recipient {
   readonly name: string;
   readonly email: string;
-  readonly locale: 'en' | 'ar';
+  readonly locale: 'en' | 'ar' | 'fr';
   /** The person's own IANA zone (M14-12); absent or null means the brand's. */
   readonly timeZone?: string | null;
 }

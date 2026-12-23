@@ -55,7 +55,8 @@ describe('the send requests', () => {
   it('asks the config in a language the widget speaks', () => {
     expect(widgetConfigQuerySchema.parse({ locale: 'ar' })).toEqual({ locale: 'ar' });
     expect(widgetConfigQuerySchema.parse({})).toEqual({});
-    expect(widgetConfigQuerySchema.safeParse({ locale: 'fr' }).success).toBe(false);
+    expect(widgetConfigQuerySchema.parse({ locale: 'fr' })).toEqual({ locale: 'fr' });
+    expect(widgetConfigQuerySchema.safeParse({ locale: 'de' }).success).toBe(false);
   });
 
   it('defaults a catch-up to the whole thread, a hundred at a time', () => {

@@ -76,6 +76,7 @@ export type WebFormField = z.infer<typeof webFormFieldSchema>;
 export const webFormThankYouSchema = z.object({
   en: z.string().trim().min(1).max(WEB_FORM_THANK_YOU_MAX),
   ar: z.string().trim().min(1).max(WEB_FORM_THANK_YOU_MAX),
+  fr: z.string().trim().min(1).max(WEB_FORM_THANK_YOU_MAX).optional(),
 });
 export type WebFormThankYou = z.infer<typeof webFormThankYouSchema>;
 

@@ -1,4 +1,4 @@
-import { FALLBACK_LNG, type Locale, NAMESPACES, SUPPORTED_LNGS } from '@helpdock/i18n';
+import { ADMIN_LNGS, FALLBACK_LNG, type Locale, NAMESPACES } from '@helpdock/i18n';
 import { useTranslation } from 'react-i18next';
 
 /**
@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
  * a third language makes this a list instead.
  */
 export function otherLocale(locale: Locale): Locale {
-  return SUPPORTED_LNGS.find((candidate) => candidate !== locale) ?? FALLBACK_LNG;
+  return ADMIN_LNGS.find((candidate) => candidate !== locale) ?? FALLBACK_LNG;
 }
 
 /**

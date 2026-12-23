@@ -10,7 +10,7 @@ export const PORTAL_ACME_ACCOUNT = 'account-acme';
 /** Known to the memory store, in Acme Trading, under "All members". */
 export const PORTAL_MONA = 'mona@acme.example';
 /** The same contact under a spelling of its own per language, so no address passes the per-address limit of five. */
-export const portalMonaFor = (locale: 'en' | 'ar'): string => `mona-${locale}@acme.example`;
+export const portalMonaFor = (locale: 'en' | 'ar' | 'fr'): string => `mona-${locale}@acme.example`;
 /** Known, in Acme Trading, under "own tickets" only: no switch, no notice. */
 export const PORTAL_OWN_ONLY = 'lena-own@acme.example';
 export const PORTAL_MANAGER = 'maya-manager@acme.example';
@@ -138,12 +138,12 @@ export const portalTickets = (now: Date): MemoryTicket[] => [
  * The writes (M21-04) change tickets, and the server is shared by both language
  * projects, so each language has its own customer, company and tickets.
  */
-export const writerFor = (locale: 'en' | 'ar'): string => `writer-${locale}@acme.example`;
+export const writerFor = (locale: 'en' | 'ar' | 'fr'): string => `writer-${locale}@acme.example`;
 /** A manager of the writers' company, under "managers" (M21-05). */
-export const leadFor = (locale: 'en' | 'ar'): string => `lead-${locale}@acme.example`;
-export const writerContact = (locale: 'en' | 'ar') => `contact-writer-${locale}`;
-export const writerAccount = (locale: 'en' | 'ar') => `account-writers-${locale}`;
-export const writerTickets = (locale: 'en' | 'ar') => {
+export const leadFor = (locale: 'en' | 'ar' | 'fr'): string => `lead-${locale}@acme.example`;
+export const writerContact = (locale: 'en' | 'ar' | 'fr') => `contact-writer-${locale}`;
+export const writerAccount = (locale: 'en' | 'ar' | 'fr') => `account-writers-${locale}`;
+export const writerTickets = (locale: 'en' | 'ar' | 'fr') => {
   const prefix = locale === 'en' ? 'HD-30' : 'HD-40';
   return {
     open: { reference: `${prefix}01`, subject: `Parcel arrived damaged (${locale})` },
@@ -155,7 +155,7 @@ export const writerTickets = (locale: 'en' | 'ar') => {
 };
 
 export const portalWriterTickets = (now: Date): MemoryTicket[] =>
-  (['en', 'ar'] as const).flatMap((locale) => {
+  (['en', 'ar', 'fr'] as const).flatMap((locale) => {
     const tickets = writerTickets(locale);
     const mine = { contactId: writerContact(locale), name: 'Nora' };
     const own = { ...base, accountId: writerAccount(locale) };
@@ -201,7 +201,7 @@ export const portalWriterTickets = (now: Date): MemoryTicket[] =>
  * in the other script from the page's language, so every page mixes directions.
  * Nothing changes these tickets.
  */
-export const a11yWorld = (locale: 'en' | 'ar') => {
+export const a11yWorld = (locale: 'en' | 'ar' | 'fr') => {
   const prefix = locale === 'en' ? 'HD-50' : 'HD-60';
   const foreign =
     locale === 'en'
@@ -245,7 +245,7 @@ export const a11yWorld = (locale: 'en' | 'ar') => {
 };
 
 export const portalA11yTickets = (now: Date): MemoryTicket[] =>
-  (['en', 'ar'] as const).flatMap((locale) => {
+  (['en', 'ar', 'fr'] as const).flatMap((locale) => {
     const world = a11yWorld(locale);
     const mine = { contactId: world.contactId, name: 'Max' };
     const coworker = { contactId: 'contact-omar', name: world.coworker };

@@ -95,13 +95,14 @@ describe('the bot form', () => {
 });
 
 describe('the language callback', () => {
-  it('round-trips both languages', () => {
+  it('round-trips every language', () => {
     expect(parseTelegramLanguageCallback(telegramLanguageCallback('en'))).toBe('en');
     expect(parseTelegramLanguageCallback(telegramLanguageCallback('ar'))).toBe('ar');
+    expect(parseTelegramLanguageCallback(telegramLanguageCallback('fr'))).toBe('fr');
   });
 
   it('ignores anything else', () => {
-    expect(parseTelegramLanguageCallback('lang:fr')).toBeUndefined();
+    expect(parseTelegramLanguageCallback('lang:de')).toBeUndefined();
     expect(parseTelegramLanguageCallback('lang:en;drop')).toBeUndefined();
   });
 });

@@ -67,9 +67,14 @@ export const EMPTY_LINK: HcLink = { labelEn: '', labelAr: '', url: 'https://' };
 /** Whether the links card may be saved as it stands. */
 export const linksValid = (links: HcLinks): boolean => hcLinksSchema.safeParse(links).success;
 
-/** A link's name for the row's labels: its label in the reader's language, or the other one. */
+/** A link's name for the row's labels: its label in the reader's language, or another one. */
 export const linkName = (link: HcLink, locale: HcLocale, untitled: string): string =>
-  (locale === 'ar' ? link.labelAr || link.labelEn : link.labelEn || link.labelAr) || untitled;
+  (locale === 'ar' && link.labelAr) ||
+  (locale === 'fr' && link.labelFr) ||
+  link.labelEn ||
+  link.labelAr ||
+  link.labelFr ||
+  untitled;
 
 // ----------------------------------------------------- opening the help center
 

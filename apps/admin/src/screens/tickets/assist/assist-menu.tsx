@@ -40,13 +40,13 @@ export type AssistAction =
   | { readonly kind: 'suggest-reply' }
   | { readonly kind: 'summarize' }
   | { readonly kind: 'suggest-fields' }
-  | { readonly kind: 'translate-reply'; readonly target: 'en' | 'ar' }
+  | { readonly kind: 'translate-reply'; readonly target: 'en' | 'ar' | 'fr' }
   | { readonly kind: 'rewrite'; readonly tone: AssistTone }
   | { readonly kind: 'draft-article' };
 
 const TONES: readonly AssistTone[] = ['friendlier', 'formal', 'shorter'];
 
-const dateOf = (iso: string, locale: 'en' | 'ar'): string =>
+const dateOf = (iso: string, locale: 'en' | 'ar' | 'fr'): string =>
   new Intl.DateTimeFormat(locale === 'ar' ? 'ar-u-nu-latn' : 'en-GB', {
     day: 'numeric',
     month: 'short',
@@ -65,7 +65,7 @@ export function AssistMenu({
   /** The composer's text: rewriting and translating work on it. */
   readonly draft: string;
   /** The customer's language, which "Translate reply" translates into. */
-  readonly translateTarget: 'en' | 'ar';
+  readonly translateTarget: 'en' | 'ar' | 'fr';
   readonly busy: boolean;
   onSelect(action: AssistAction): void;
   onViewProposal(): void;

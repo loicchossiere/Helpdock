@@ -1535,8 +1535,8 @@ export class MockTicketsApi implements TicketsApi {
   ): Promise<RenderedMacro> {
     const ticket = this.#require(ticketId);
     const macro = this.#macro(macroId);
-    const fellBack = locale !== 'en' && macro.bodies[locale].trim() === '';
-    const used: MacroLocale = fellBack ? 'en' : locale;
+    const fellBack = locale === 'fr' || (locale === 'ar' && macro.bodies.ar.trim() === '');
+    const used = fellBack ? 'en' : locale;
     const contact = ticket.contactId === null ? undefined : this.#contactName(ticket.contactId);
     const values = new Map<string, string>([
       ['brand.name', 'Helpdock'],

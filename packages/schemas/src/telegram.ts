@@ -274,13 +274,13 @@ export type TelegramTicketContextResponse = z.infer<typeof telegramTicketContext
 // The language pick (M6-04)
 // --------------------------------------------------------------------------
 
-/** `callback_data` of the two buttons under the language prompt. */
+/** `callback_data` of the buttons under the language prompt. */
 export const telegramLanguageCallback = (locale: z.infer<typeof localeSchema>): string =>
   `lang:${locale}`;
 
 export const parseTelegramLanguageCallback = (
   data: string,
 ): z.infer<typeof localeSchema> | undefined => {
-  const match = /^lang:(en|ar)$/.exec(data);
+  const match = /^lang:(en|ar|fr)$/.exec(data);
   return match === null ? undefined : localeSchema.parse(match[1]);
 };

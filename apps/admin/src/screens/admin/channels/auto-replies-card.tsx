@@ -99,7 +99,7 @@ export function AutoRepliesCard({
 
   const templateLinks = (kind: AutoReplyKind): ReactNode => (
     <Box sx={{ display: 'flex', gap: 4, flexWrap: 'wrap', marginBlockStart: 1 }}>
-      {(['en', 'ar'] as const).map((locale) => (
+      {(['en', 'ar', 'fr'] as const).map((locale) => (
         <Link
           key={locale}
           component="button"
@@ -117,6 +117,8 @@ export function AutoRepliesCard({
           <FileText size={14} aria-hidden="true" />
           {locale === 'en' ? (
             t('channels:autoReplies.templateEn')
+          ) : locale === 'fr' ? (
+            t('channels:autoReplies.templateFr')
           ) : (
             <span lang="ar">{t('channels:autoReplies.templateAr')}</span>
           )}
@@ -248,7 +250,9 @@ export function AutoRepliesCard({
         <TemplateDialog
           kind={editing.kind}
           locale={editing.locale}
-          template={stored[editing.kind].templates[editing.locale]}
+          template={
+            stored[editing.kind].templates[editing.locale] ?? stored[editing.kind].templates.en
+          }
           busy={saveTemplate.isPending}
           onCancel={() => {
             setEditing(null);

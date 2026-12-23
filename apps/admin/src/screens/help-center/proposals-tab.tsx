@@ -46,7 +46,7 @@ import { formatCost } from '../tickets/ai/ai-log-disclosure.tsx';
 
 type Shown = 'waiting' | 'decided';
 
-const timeOf = (iso: string, locale: 'en' | 'ar'): string =>
+const timeOf = (iso: string, locale: 'en' | 'ar' | 'fr'): string =>
   new Intl.DateTimeFormat(locale === 'ar' ? 'ar-u-nu-latn' : 'en-GB', {
     hour: '2-digit',
     minute: '2-digit',
@@ -540,7 +540,7 @@ function ProposalReview({ proposalId }: { readonly proposalId: string }): ReactN
   );
 }
 
-const sectionOptions = (structure: HcStructure | undefined, locale: 'en' | 'ar') =>
+const sectionOptions = (structure: HcStructure | undefined, locale: 'en' | 'ar' | 'fr') =>
   (structure?.sections ?? []).map((section) => {
     const category = structure?.categories.find((entry) => entry.id === section.categoryId);
     const name = (names: { en: string; ar: string } | undefined) =>

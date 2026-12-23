@@ -21,7 +21,7 @@ import { type RetrievalAudience, visibleChunks } from './visibility.js';
  * embed the question (outside any transaction)       only while the space is `ready`
  * brand transaction:
  *   vector  — chunks visible to the audience, in the active model, by cosine distance
- *   lexical — chunks visible to the audience, by full text (`arabic` or `english`)
+ *   lexical — chunks visible to the audience, by full text (the language's own configuration)
  *   reciprocal rank fusion, locale boost (`fuseRankings`)
  *   the top k read back, visibility re-checked
  * ```
@@ -116,7 +116,7 @@ const from = (brandId: string, audience: RetrievalAudience): SQL => sql`
   join knowledge_sources s on s.id = c.source_id
   where c.brand_id = ${brandId} and ${visibleChunks(audience)}`;
 
-const configOf = sql`(case when c.locale = 'ar' then 'arabic' else 'english' end)::regconfig`;
+const configOf = sql`(case c.locale when 'ar' then 'arabic'::regconfig when 'fr' then 'french'::regconfig else 'english'::regconfig end)`;
 
 export const lexicalChunksSql = (
   brandId: string,

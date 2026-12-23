@@ -103,7 +103,7 @@ const localeOf = async (
   requested: RoutingTestInput['language'],
   contactLocale: Locale | null,
 ): Promise<Locale> => {
-  if (requested === 'en' || requested === 'ar') {
+  if (requested === 'en' || requested === 'ar' || requested === 'fr') {
     return requested;
   }
 

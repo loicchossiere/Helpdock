@@ -176,7 +176,7 @@ export const notificationPreferencesViewSchema = z.object({
   preferences: notificationPreferencesSchema,
   /** Where email notifications go, and the language they are written in. */
   email: z.string(),
-  locale: z.enum(['en', 'ar']),
+  locale: z.enum(['en', 'ar', 'fr']),
   push: z.object({
     /** False until an install admin sets the VAPID key pair. */
     configured: z.boolean(),
@@ -251,7 +251,7 @@ export const unsubscribeViewSchema = z.object({
   state: z.enum(['confirm', 'done']),
   /** Present on `confirm` only. */
   email: z.string().optional(),
-  locale: z.enum(['en', 'ar']),
+  locale: z.enum(['en', 'ar', 'fr']),
 });
 export type UnsubscribeView = z.infer<typeof unsubscribeViewSchema>;
 

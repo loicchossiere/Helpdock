@@ -31,7 +31,7 @@ import type {
 export interface AssistApi {
   state(brandId: string, ticketId: string): Promise<AssistState>;
   suggestReply(brandId: string, ticketId: string): Promise<SuggestReplyResult>;
-  summarize(brandId: string, ticketId: string, locale: 'en' | 'ar'): Promise<SummaryResult>;
+  summarize(brandId: string, ticketId: string, locale: 'en' | 'ar' | 'fr'): Promise<SummaryResult>;
   suggestFields(brandId: string, ticketId: string): Promise<SuggestFieldsResult>;
   dismissSuggestion(
     brandId: string,
@@ -40,7 +40,11 @@ export interface AssistApi {
   ): Promise<DismissSuggestionResult>;
   translate(brandId: string, ticketId: string, request: TranslateRequest): Promise<TranslateResult>;
   rewrite(brandId: string, ticketId: string, request: RewriteRequest): Promise<RewriteResult>;
-  draftArticle(brandId: string, ticketId: string, locale: 'en' | 'ar'): Promise<DraftArticleResult>;
+  draftArticle(
+    brandId: string,
+    ticketId: string,
+    locale: 'en' | 'ar' | 'fr',
+  ): Promise<DraftArticleResult>;
   propose(
     brandId: string,
     ticketId: string,

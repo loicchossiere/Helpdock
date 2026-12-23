@@ -409,7 +409,7 @@ const guessLocale = (languageCode: string | null): Locale | undefined => {
     return undefined;
   }
   const primary = languageCode.toLowerCase().split('-')[0];
-  return primary === 'ar' || primary === 'en' ? primary : undefined;
+  return primary === 'ar' || primary === 'en' || primary === 'fr' ? primary : undefined;
 };
 
 /** A pipeline failure's class and message, for the bot's health line. Never a body. */

@@ -83,7 +83,7 @@ describe('hcArticleChangedPayloadSchema', () => {
         .success,
     ).toBe(true);
     expect(
-      hcArticleChangedPayloadSchema.safeParse({ articleId: ID, locale: 'fr', change: 'slug' })
+      hcArticleChangedPayloadSchema.safeParse({ articleId: ID, locale: 'de', change: 'slug' })
         .success,
     ).toBe(false);
   });

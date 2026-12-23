@@ -347,6 +347,7 @@ interface AfterDraft {
   captchaEnabled: boolean;
   thankYouEn: string;
   thankYouAr: string;
+  thankYouFr: string;
 }
 
 const afterDraftOf = (settings: WebFormSettings): AfterDraft => ({
@@ -354,6 +355,7 @@ const afterDraftOf = (settings: WebFormSettings): AfterDraft => ({
   captchaEnabled: settings.captcha.enabled,
   thankYouEn: settings.thankYou.en,
   thankYouAr: settings.thankYou.ar,
+  thankYouFr: settings.thankYou.fr ?? '',
 });
 
 /** The select's value for "the first department": MUI's Select wants a string. */
@@ -392,13 +394,15 @@ function AfterSentCard({
     event.preventDefault();
     const en = draft.thankYouEn.trim();
     const ar = draft.thankYouAr.trim();
+    const fr = draft.thankYouFr.trim();
     setEmptyOne(en === '' || ar === '');
     if (en !== '' && ar !== '') {
       save.mutate({
         ...updateFrom(settings),
         departmentId: draft.departmentId,
         captchaEnabled: draft.captchaEnabled,
-        thankYou: { en, ar },
+        // Left empty, French keeps the shipped wording.
+        thankYou: { en, ar, ...(fr === '' ? {} : { fr }) },
       });
     }
   };
@@ -501,6 +505,19 @@ function AfterSentCard({
           }}
         />
       </Field>
+      <Field id={`${id}-fr`} label={t('channels:webForm.thankYou.fr')}>
+        <TextField
+          id={`${id}-fr`}
+          multiline
+          minRows={3}
+          size="small"
+          value={draft.thankYouFr}
+          onChange={(event) => {
+            setDraft((held) => ({ ...held, thankYouFr: event.target.value }));
+          }}
+          slotProps={{ htmlInput: { lang: 'fr', dir: 'ltr', maxLength: 1000 } }}
+        />
+      </Field>
       <Field
         id={`${id}-ar`}
         label={t('channels:webForm.thankYou.ar')}
@@ -542,7 +559,10 @@ function PreviewCard({
   const tokens = useSemanticTokens();
   const { locale } = usePreferences();
   const id = useId();
-  const [before, after] = thankYou[locale].split(WEB_FORM_REFERENCE_PLACEHOLDER, 2);
+  const [before, after] = (thankYou[locale] ?? thankYou.en).split(
+    WEB_FORM_REFERENCE_PLACEHOLDER,
+    2,
+  );
 
   return (
     <Box

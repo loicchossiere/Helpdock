@@ -1,4 +1,4 @@
-import type { Locale } from '@helpdock/i18n';
+import type { AdminLocale as Locale } from '@helpdock/i18n';
 import type { SmtpTestResult } from '@helpdock/schemas';
 import type { Page, Route } from '@playwright/test';
 import { strings } from './strings.js';

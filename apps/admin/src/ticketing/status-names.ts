@@ -1,9 +1,9 @@
 /** What a status is called in the reader's language, and the other name under it. */
 export interface StatusNames {
   readonly primary: string;
-  readonly primaryLang: 'en' | 'ar';
+  readonly primaryLang: 'en' | 'ar' | 'fr';
   readonly secondary: string | null;
-  readonly secondaryLang: 'en' | 'ar';
+  readonly secondaryLang: 'en' | 'ar' | 'fr';
 }
 
 interface Named {
@@ -19,7 +19,7 @@ const present = (value: string | null | undefined): value is string =>
  * line; in English it is the other way round. A status with no Arabic name
  * shows its one name in both and has no second line.
  */
-export function statusNames(status: Named, locale: 'en' | 'ar'): StatusNames {
+export function statusNames(status: Named, locale: 'en' | 'ar' | 'fr'): StatusNames {
   if (!present(status.nameAr)) {
     return { primary: status.name, primaryLang: 'en', secondary: null, secondaryLang: 'ar' };
   }

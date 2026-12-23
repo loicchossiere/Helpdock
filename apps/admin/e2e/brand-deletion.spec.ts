@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import type { Locale } from '@helpdock/i18n';
+import type { AdminLocale as Locale } from '@helpdock/i18n';
 import type { Page } from '@playwright/test';
 import { MOCK_BRANDS } from '../src/auth/mock-api.js';
 import { activeDeletion, pendingDeletion } from '../src/screens/admin/system/fixtures.js';

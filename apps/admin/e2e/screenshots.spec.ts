@@ -1,4 +1,4 @@
-import type { Locale } from '@helpdock/i18n';
+import type { AdminLocale as Locale } from '@helpdock/i18n';
 import type { Page } from '@playwright/test';
 import { MOCK_EMAIL } from '../src/auth/mock-api.js';
 import { expect, test } from './fixtures.js';

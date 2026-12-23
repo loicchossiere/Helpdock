@@ -50,7 +50,7 @@ export interface CompleteRequest {
   readonly feature: string;
   readonly ticketId?: string | null;
   /** The conversation's language: `ar` uses the brand's Arabic prompt when it has one. */
-  readonly locale?: 'en' | 'ar';
+  readonly locale?: 'en' | 'ar' | 'fr';
   /** The feature's own instructions, placed before the brand's system prompt. */
   readonly instructions?: string;
   readonly messages: readonly ChatMessage[];

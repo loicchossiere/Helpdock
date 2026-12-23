@@ -84,7 +84,7 @@ export interface SignatureContext {
  */
 export const signatureFor = (
   author: SendFacts['author'],
-  locale: 'en' | 'ar',
+  locale: 'en' | 'ar' | 'fr',
   context: SignatureContext,
 ): string | null => {
   if (author === null) {
@@ -310,7 +310,8 @@ const autoReplyContent = (
   templates: RenderInput['templates'],
 ): { subject: string; bodyHtml: string; bodyText: string } => {
   const kind = delivery.kind === 'out_of_hours' ? 'outOfHours' : 'acknowledgment';
-  const template = templates(kind)[delivery.locale];
+  const wording = templates(kind);
+  const template = wording[delivery.locale] ?? wording.en;
   const values = {
     ticketNumber: facts.ticket.reference,
     contactFirstName: firstNameOf(delivery.toName ?? facts.contactName, delivery.locale),

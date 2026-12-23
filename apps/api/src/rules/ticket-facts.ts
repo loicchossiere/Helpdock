@@ -20,7 +20,7 @@ export interface TicketFacts extends RuleTicketFacts {
   readonly id: string;
   readonly reference: string;
   readonly contactId: string | null;
-  readonly contactLocale: 'en' | 'ar' | null;
+  readonly contactLocale: 'en' | 'ar' | 'fr' | null;
   /** M14-26. The mailbox later public replies leave from, when a rule set one. */
   readonly replyMailboxId?: string | null;
   /** Spam, merged, soft-deleted: no rule acts on these (DOMAIN-RULES §2.2). */
@@ -49,7 +49,7 @@ const newestContactMessage = async (tx: DbTransaction, ticketId: string): Promis
 const contactOf = async (
   tx: DbTransaction,
   contactId: string | null,
-): Promise<{ emails: string[]; locale: 'en' | 'ar' | null; accountId: string | null }> => {
+): Promise<{ emails: string[]; locale: 'en' | 'ar' | 'fr' | null; accountId: string | null }> => {
   if (contactId === null) {
     return { emails: [], locale: null, accountId: null };
   }

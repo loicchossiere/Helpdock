@@ -126,6 +126,7 @@ export const hcLinkSchema = z
   .object({
     labelEn: z.string().trim().max(HC_LINK_LABEL_MAX),
     labelAr: z.string().trim().max(HC_LINK_LABEL_MAX),
+    labelFr: z.string().trim().max(HC_LINK_LABEL_MAX).optional(),
     url: z
       .string()
       .trim()
@@ -139,7 +140,7 @@ export const hcLinkSchema = z
         }
       }, 'an absolute http, https or mailto address'),
   })
-  .refine((link) => link.labelEn !== '' || link.labelAr !== '', {
+  .refine((link) => link.labelEn !== '' || link.labelAr !== '' || !!link.labelFr, {
     message: 'a link needs a label in one language',
     path: ['labelEn'],
   });

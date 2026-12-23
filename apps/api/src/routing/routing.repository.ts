@@ -58,7 +58,7 @@ export interface WebFormEntry {
 export interface ContactSummary {
   readonly id: string;
   readonly name: string;
-  readonly locale: 'en' | 'ar' | null;
+  readonly locale: 'en' | 'ar' | 'fr' | null;
   readonly accountId: string | null;
   readonly emails: string[];
 }

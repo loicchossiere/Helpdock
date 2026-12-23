@@ -26,7 +26,7 @@ export interface UseComposerInlineArgs {
   readonly contact: { readonly name: string; readonly email: string | null } | null;
   readonly viewerName: string;
   /** The language the reply is filled in for. */
-  readonly locale: 'en' | 'ar';
+  readonly locale: 'en' | 'ar' | 'fr';
   /** The composer's text now, read when the reply arrives. */
   readonly body: string;
   setBody(update: (held: string) => string): void;

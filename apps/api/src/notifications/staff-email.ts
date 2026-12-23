@@ -103,7 +103,8 @@ export const renderStaffNotificationEmail = (input: StaffEmailInput): EmailMessa
         [t('rows.department'), ticket.departmentName, 'plain'],
         [
           t('rows.priority'),
-          input.priorityLabels?.[ticket.priority]?.[locale] ?? t(`priority.${ticket.priority}`),
+          input.priorityLabels?.[ticket.priority]?.[locale === 'ar' ? 'ar' : 'en'] ??
+            t(`priority.${ticket.priority}`),
           ticket.priority === 'urgent' ? 'priority' : 'plain',
         ],
         [t('rows.assignee'), assignee, 'plain'],

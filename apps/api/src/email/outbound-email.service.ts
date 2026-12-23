@@ -147,7 +147,7 @@ export class OutboundEmailService {
       readonly brandId: string;
       readonly ticketId: string;
       readonly to: string;
-      readonly locale: 'en' | 'ar';
+      readonly locale: 'en' | 'ar' | 'fr';
     },
   ): Promise<EmailDelivery | undefined> {
     const addressing = await this.#repository.replyAddressing(tx, input.ticketId);

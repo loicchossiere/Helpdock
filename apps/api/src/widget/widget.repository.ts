@@ -319,7 +319,7 @@ export class WidgetRepository {
    * The language a ticket's replies are written in, for the title under an
    * agent's name: the contact's, then the brand's (as `readRenderTicket` does).
    */
-  async ticketLanguage(tx: DbTransaction, ticketId: string): Promise<'en' | 'ar'> {
+  async ticketLanguage(tx: DbTransaction, ticketId: string): Promise<'en' | 'ar' | 'fr'> {
     const [row] = await tx
       .select({ contact: contacts.locale, brand: brands.defaultLocale })
       .from(tickets)
@@ -328,7 +328,7 @@ export class WidgetRepository {
       .where(eq(tickets.id, ticketId))
       .limit(1);
 
-    return (row?.contact ?? row?.brand) === 'ar' ? 'ar' : 'en';
+    return row?.contact ?? row?.brand ?? 'en';
   }
 
   /** The department a new widget conversation is filed in: the brand's first. */

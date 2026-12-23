@@ -83,7 +83,7 @@ const cachedPageSchema = z.object({
   etag: z.string(),
   noindex: z.boolean(),
   widget: z.boolean(),
-  view: z.object({ articleId: z.uuid(), locale: z.enum(['en', 'ar']) }).nullable(),
+  view: z.object({ articleId: z.uuid(), locale: z.enum(['en', 'ar', 'fr']) }).nullable(),
 });
 
 const parseStored = (stored: string): CachedPage | null => {

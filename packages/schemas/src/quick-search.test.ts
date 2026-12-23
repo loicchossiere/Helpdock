@@ -20,7 +20,7 @@ describe('quickSearchQuerySchema', () => {
 
   it('takes the locale and refuses one the install does not speak', () => {
     expect(quickSearchQuerySchema.parse({ q: 'a', locale: 'ar' }).locale).toBe('ar');
-    expect(quickSearchQuerySchema.safeParse({ q: 'a', locale: 'fr' }).success).toBe(false);
+    expect(quickSearchQuerySchema.safeParse({ q: 'a', locale: 'de' }).success).toBe(false);
   });
 
   it('refuses an empty text, an over-long one and a limit out of range', () => {

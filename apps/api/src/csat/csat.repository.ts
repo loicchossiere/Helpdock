@@ -296,7 +296,7 @@ export class CsatRepository {
   async brand(
     tx: DbTransaction,
     brandId: string,
-  ): Promise<{ name: string; defaultLocale: 'en' | 'ar' } | undefined> {
+  ): Promise<{ name: string; defaultLocale: 'en' | 'ar' | 'fr' } | undefined> {
     const [row] = await tx
       .select({ name: brands.name, defaultLocale: brands.defaultLocale })
       .from(brands)

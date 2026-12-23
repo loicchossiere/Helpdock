@@ -1,4 +1,4 @@
-import { type Locale, SUPPORTED_LNGS } from '@helpdock/i18n';
+import { ADMIN_LNGS, type Locale } from '@helpdock/i18n';
 
 /**
  * The two preferences that have to be known before React mounts, so the inline
@@ -14,7 +14,7 @@ export const THEME_PREFERENCES = ['light', 'dark', 'auto'] as const;
 export type ThemePreference = (typeof THEME_PREFERENCES)[number];
 
 const isLocale = (value: string | null): value is Locale =>
-  value !== null && (SUPPORTED_LNGS as readonly string[]).includes(value);
+  value !== null && (ADMIN_LNGS as readonly string[]).includes(value);
 
 const isThemePreference = (value: string | null): value is ThemePreference =>
   value !== null && (THEME_PREFERENCES as readonly string[]).includes(value);

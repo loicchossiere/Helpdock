@@ -73,10 +73,12 @@ export function defaultLanguagePrompt(): string {
   return SUPPORTED_LNGS.map((lng) => resources[lng].telegram.bot.languagePrompt).join(' · ');
 }
 
-export type { CatalogShape, Locale, Namespace, Resources } from './resources.js';
+export type { AdminLocale, CatalogShape, Locale, Namespace, Resources } from './resources.js';
 export {
+  ADMIN_LNGS,
   DEFAULT_NS,
   FALLBACK_LNG,
+  LANGUAGE_NAMES,
   NAMESPACES,
   resources,
   SUPPORTED_LNGS,

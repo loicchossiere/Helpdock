@@ -29,6 +29,7 @@ export type AutoReplySettingsReader = (
 export const DEFAULT_HANDOFF_MESSAGES: Readonly<Record<KnowledgeLocale, string>> = {
   en: "I'm not sure about this one, so I'm passing you to the team rather than guess. Someone will reply here shortly.",
   ar: 'لست متأكداً من الإجابة، لذلك سأحوّلك إلى الفريق بدلاً من التخمين. سيرد عليك أحدهم هنا قريباً.',
+  fr: 'Je ne suis pas certain de la réponse. Plutôt que de deviner, je transmets votre question à l’équipe : quelqu’un vous répondra ici rapidement.',
 };
 
 /** The ticket channels auto-reply answers on, by the name the modes give them. */
@@ -56,8 +57,6 @@ export const readAutoReplySettings: AutoReplySettingsReader = async (tx, brandId
   return {
     threshold,
     handoffMessage: (locale) =>
-      modes.handoffMessage[locale].trim() === ''
-        ? DEFAULT_HANDOFF_MESSAGES[locale]
-        : modes.handoffMessage[locale].trim(),
+      modes.handoffMessage[locale]?.trim() || DEFAULT_HANDOFF_MESSAGES[locale],
   };
 };

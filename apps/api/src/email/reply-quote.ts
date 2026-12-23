@@ -28,6 +28,7 @@ const INTL_LOCALE: Readonly<Record<Locale, string>> = {
   en: 'en-GB',
   // Latin digits, as the rest of the customer email writes them.
   ar: 'ar-u-nu-latn',
+  fr: 'fr-FR',
 };
 
 /** Cuts on code points, so a character made of two UTF-16 units is never split. */

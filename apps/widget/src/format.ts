@@ -6,7 +6,8 @@ import type { WidgetLocale } from './transport/types.js';
  * (DESIGN §7: Arabic-Indic digits are a v1.1 setting) and a 24-hour clock, as
  * the boards draw them.
  */
-const intlLocale = (locale: WidgetLocale) => (locale === 'ar' ? 'ar-u-nu-latn' : 'en-GB');
+const intlLocale = (locale: WidgetLocale) =>
+  locale === 'ar' ? 'ar-u-nu-latn' : locale === 'fr' ? 'fr-FR' : 'en-GB';
 
 export function formatTime(iso: string, locale: WidgetLocale, timeZone?: string): string {
   return new Intl.DateTimeFormat(intlLocale(locale), {

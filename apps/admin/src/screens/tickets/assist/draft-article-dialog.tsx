@@ -44,7 +44,7 @@ export function DraftArticleDialog({
   readonly draft: DraftArticleResult | null;
   readonly drafting: boolean;
   readonly sending: boolean;
-  onDraft(locale: 'en' | 'ar'): void;
+  onDraft(locale: 'en' | 'ar' | 'fr'): void;
   onSend(request: ProposalCreateRequest): void;
   onClose(): void;
 }): ReactNode {
@@ -52,7 +52,7 @@ export function DraftArticleDialog({
   const { locale: uiLocale } = usePreferences();
   const titleId = useId();
   const [sectionId, setSectionId] = useState('');
-  const [locale, setLocale] = useState<'en' | 'ar'>('en');
+  const [locale, setLocale] = useState<'en' | 'ar' | 'fr'>('en');
   const [title, setTitle] = useState('');
   const [body, setBody] = useState('');
   const [note, setNote] = useState('');

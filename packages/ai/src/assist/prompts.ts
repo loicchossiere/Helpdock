@@ -10,7 +10,7 @@
  * it in a code fence or a sentence is still understood.
  */
 
-export type AssistLocale = 'en' | 'ar';
+export type AssistLocale = 'en' | 'ar' | 'fr';
 
 /** Who wrote a line of the thread, as the model is told. */
 export type ThreadRole = 'customer' | 'agent' | 'assistant' | 'note';
@@ -31,7 +31,11 @@ const LABEL: Readonly<Record<ThreadRole, string>> = {
 export const formatThread = (lines: readonly ThreadLine[]): string =>
   lines.map((line) => `${LABEL[line.role]}:\n${line.text.trim()}`).join('\n\n');
 
-const LANGUAGE: Readonly<Record<AssistLocale, string>> = { en: 'English', ar: 'Arabic' };
+const LANGUAGE: Readonly<Record<AssistLocale, string>> = {
+  en: 'English',
+  ar: 'Arabic',
+  fr: 'French',
+};
 
 const KEEP_PLACEHOLDERS =
   'Text like [EMAIL_1] or [CARD_1] stands for personal data that was removed; copy such placeholders exactly where they are needed and never guess what they hide.';

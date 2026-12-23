@@ -14,13 +14,18 @@ import type { VersionRow } from './help-center.repository.js';
 
 /** The rows as the admin reads them. Nothing here decides anything. */
 
-const both = (names: Record<string, string>) => ({ en: names.en ?? '', ar: names.ar ?? '' });
+/** A name in every language, empty where it has none. */
+export const inEach = (names: Readonly<Record<string, string | undefined>>) => ({
+  en: names.en ?? '',
+  ar: names.ar ?? '',
+  fr: names.fr ?? '',
+});
 
 export const toCategory = (row: HcCategoryRow): HcCategory => ({
   id: row.id,
   slug: row.slug,
-  names: both(row.names),
-  descriptions: both(row.descriptions),
+  names: inEach(row.names),
+  descriptions: inEach(row.descriptions),
   position: row.position,
 });
 
@@ -28,7 +33,7 @@ export const toSection = (row: HcSectionRow): HcSection => ({
   id: row.id,
   categoryId: row.categoryId,
   slug: row.slug,
-  names: both(row.names),
+  names: inEach(row.names),
   position: row.position,
 });
 

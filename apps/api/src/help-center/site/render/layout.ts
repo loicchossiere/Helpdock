@@ -1,3 +1,4 @@
+import { LANGUAGE_NAMES, SUPPORTED_LNGS } from '@helpdock/i18n';
 import type { HcLocale } from '@helpdock/schemas';
 import type { SiteLinks } from '../paths.js';
 import type { StaffReader } from '../staff-access.js';
@@ -85,7 +86,7 @@ export interface ChromeView {
   readonly footerLinks: readonly ExternalLink[];
   readonly headerSearch: boolean;
   /** This page in the other language. */
-  readonly otherLocaleHref: string;
+  readonly localeHref: (to: HcLocale) => string;
   readonly staff: StaffReader | null;
   readonly internalOnly: boolean;
   readonly themeCss: string;
@@ -104,7 +105,14 @@ export interface ChromeView {
   readonly scripts?: readonly string[];
 }
 
-const OTHER_LOCALE: Readonly<Record<HcLocale, HcLocale>> = { en: 'ar', ar: 'en' };
+/** The page in each other language it can be read in, each named in its own words. */
+const languageLinks = (view: Pick<ChromeView, 'locale' | 'localeHref'>): string =>
+  SUPPORTED_LNGS.filter((to) => to !== view.locale)
+    .map(
+      (to) =>
+        `<a class="hd-lang" href="${esc(view.localeHref(to))}" lang="${to}" hreflang="${to}" dir="${to === 'ar' ? 'rtl' : 'ltr'}">${esc(LANGUAGE_NAMES[to])}</a>`,
+    )
+    .join('');
 
 /** JSON in a `<script>`: `<` can never close the element. */
 const jsonForScript = (value: unknown): string => JSON.stringify(value).replaceAll('<', '\\u003c');
@@ -146,7 +154,7 @@ const head = (view: ChromeView): string => {
       `<meta property="og:description" content="${esc(meta.description)}">`,
       `<meta property="og:url" content="${esc(meta.canonical)}">`,
       `<meta property="og:site_name" content="${esc(view.siteName)}">`,
-      `<meta property="og:locale" content="${locale === 'ar' ? 'ar_AR' : 'en_US'}">`,
+      `<meta property="og:locale" content="${locale === 'ar' ? 'ar_AR' : locale === 'fr' ? 'fr_FR' : 'en_US'}">`,
       '<meta name="twitter:card" content="summary">',
     );
     if (meta.og.image !== null) {
@@ -209,7 +217,6 @@ const portalLinks = (view: ChromeView): { before: string; after: string } => {
 
 const header = (view: ChromeView): string => {
   const portalPart = portalLinks(view);
-  const other = OTHER_LOCALE[view.locale];
   const nav =
     view.nav.length + view.headerLinks.length === 0
       ? ''
@@ -229,7 +236,7 @@ const header = (view: ChromeView): string => {
   return `<header class="hd-header">
 ${brandLink(view)}
 ${nav}<span class="hd-push"></span>${search}${internal}${staffControls(view)}${portalPart.before}
-<a class="hd-lang" href="${esc(view.otherLocaleHref)}" lang="${other}" hreflang="${other}" dir="${other === 'ar' ? 'rtl' : 'ltr'}">${esc(view.t('otherLanguage'))}</a>${portalPart.after}
+${languageLinks(view)}${portalPart.after}
 </header>`;
 };
 

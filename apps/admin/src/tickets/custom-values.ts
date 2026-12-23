@@ -89,7 +89,7 @@ export const fieldLabel = (
 export const fieldLabelOf = (
   defs: readonly CustomFieldDef[],
   key: string,
-  locale: 'en' | 'ar',
+  locale: 'en' | 'ar' | 'fr',
 ): string => {
   const def = defs.find((candidate) => candidate.key === key);
 

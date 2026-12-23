@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import type { Locale } from '@helpdock/i18n';
+import type { AdminLocale as Locale } from '@helpdock/i18n';
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures.js';
 import { openSettingsArea, settingsTab, signIn } from './flows.js';

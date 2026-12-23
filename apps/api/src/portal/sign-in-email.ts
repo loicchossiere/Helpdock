@@ -45,7 +45,7 @@ import { translator } from '../help-center/site/render/text.js';
 
 export const PORTAL_SIGN_IN_EVENT = 'portal.sign_in_requested';
 
-const eventSchema = z.object({ locale: z.enum(['en', 'ar']), sealed: z.string().min(1) });
+const eventSchema = z.object({ locale: z.enum(['en', 'ar', 'fr']), sealed: z.string().min(1) });
 const sealedSchema = z.object({ to: z.string().min(3), url: z.string().min(10) });
 
 /** Queues the email in the caller's transaction. */

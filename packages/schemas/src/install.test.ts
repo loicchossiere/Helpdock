@@ -90,7 +90,7 @@ describe('setupAdminRequestSchema', () => {
   });
 
   it('refuses a locale Helpdock does not ship', () => {
-    expect(setupAdminRequestSchema.safeParse({ ...valid, locale: 'fr' }).success).toBe(false);
+    expect(setupAdminRequestSchema.safeParse({ ...valid, locale: 'de' }).success).toBe(false);
   });
 
   it('enforces the twelve-character floor and nothing more about the password', () => {

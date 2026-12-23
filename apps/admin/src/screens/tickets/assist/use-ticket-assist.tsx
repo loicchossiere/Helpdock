@@ -61,7 +61,7 @@ type ComposerCard =
 
 interface MessageView {
   readonly translation?: string;
-  readonly translationLocale?: 'en' | 'ar';
+  readonly translationLocale?: 'en' | 'ar' | 'fr';
   readonly showOriginal?: boolean;
   readonly showRedacted?: boolean;
 }
@@ -79,7 +79,7 @@ export interface TicketAssistInput {
   readonly body: string;
   setBody(body: string): void;
   /** The customer's language, which "Translate reply" translates into. */
-  readonly contactLocale: 'en' | 'ar';
+  readonly contactLocale: 'en' | 'ar' | 'fr';
   readonly tags: readonly TagSummary[];
   readonly departments: readonly Department[];
   updateTicket(patch: TicketUpdateRequest): Promise<unknown>;
@@ -175,7 +175,7 @@ export function useTicketAssist(input: TicketAssistInput): TicketAssist {
     onError: failed,
   });
   const translateDraft = useMutation({
-    mutationFn: (target: 'en' | 'ar') =>
+    mutationFn: (target: 'en' | 'ar' | 'fr') =>
       api.translate(brandId, ticketId, { text: input.body, target }),
     onSuccess: (result) => {
       setCard({ kind: 'translation', result });
@@ -183,7 +183,7 @@ export function useTicketAssist(input: TicketAssistInput): TicketAssist {
     onError: failed,
   });
   const translateMessage = useMutation({
-    mutationFn: ({ messageId, target }: { messageId: string; target: 'en' | 'ar' }) =>
+    mutationFn: ({ messageId, target }: { messageId: string; target: 'en' | 'ar' | 'fr' }) =>
       api.translate(brandId, ticketId, { messageId, target }),
     onSuccess: (result, { messageId }) => {
       setViews((held) =>
@@ -198,7 +198,8 @@ export function useTicketAssist(input: TicketAssistInput): TicketAssist {
     onError: failed,
   });
   const draftArticle = useMutation({
-    mutationFn: (draftLocale: 'en' | 'ar') => api.draftArticle(brandId, ticketId, draftLocale),
+    mutationFn: (draftLocale: 'en' | 'ar' | 'fr') =>
+      api.draftArticle(brandId, ticketId, draftLocale),
     onSuccess: setDraft,
     onError: failed,
   });
@@ -501,7 +502,7 @@ const suggestionRows = (
     readonly tags: readonly TagSummary[];
     readonly departments: readonly Department[];
     readonly ticket: Ticket | undefined;
-    readonly locale: 'en' | 'ar';
+    readonly locale: 'en' | 'ar' | 'fr';
     readonly priorityName: (priority: TicketPriority) => string;
     readonly labels: { tag: string; priority: string; department: string };
   },
@@ -543,9 +544,9 @@ function MessageFacts({
   readonly message: TicketMessage;
   readonly view: MessageView | undefined;
   readonly redactionCount: number | undefined;
-  readonly agentLocale: 'en' | 'ar';
+  readonly agentLocale: 'en' | 'ar' | 'fr';
   readonly busy: boolean;
-  onTranslate(target: 'en' | 'ar'): void;
+  onTranslate(target: 'en' | 'ar' | 'fr'): void;
   onView(patch: MessageView): void;
 }): ReactNode {
   const written = textLocale(message.bodyText);

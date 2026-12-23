@@ -19,13 +19,13 @@ import { HELP_CENTER_PORTAL_URL, PORTAL_COMPANY } from './fixtures.ts';
 const BRAND = '0192c3f0-1a2b-7c3d-8e4f-0000000000b1';
 const BASE = `/hc/${BRAND}`;
 
-const test = base.extend<{ pageLocale: 'en' | 'ar' }>({
+const test = base.extend<{ pageLocale: 'en' | 'ar' | 'fr' }>({
   pageLocale: ['en', { option: true }],
 });
 
 test.use({ reducedMotion: 'reduce', baseURL: HELP_CENTER_PORTAL_URL });
 
-const strings = (locale: 'en' | 'ar') => {
+const strings = (locale: 'en' | 'ar' | 'fr') => {
   const t = createI18n({ lng: locale }).getFixedT(locale, 'hcSite');
   return (key: string, options?: Record<string, unknown>): string =>
     (t as unknown as (key: string, options?: Record<string, unknown>) => string)(key, options);
@@ -42,7 +42,7 @@ async function violations(page: Page): Promise<string[]> {
 
 const address = (locale: string, name: string): string => `${name}-${locale}@acme.example`;
 
-const openForm = async (page: Page, locale: 'en' | 'ar') => {
+const openForm = async (page: Page, locale: 'en' | 'ar' | 'fr') => {
   await page.goto(`${BASE}/sign-in?lang=${locale}`);
   await expect(page.locator('html')).toHaveAttribute('dir', locale === 'ar' ? 'rtl' : 'ltr');
 };

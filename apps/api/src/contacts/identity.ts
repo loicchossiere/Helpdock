@@ -64,7 +64,7 @@ export interface FindOrCreateOptions {
   readonly name?: string;
   readonly accountId?: string | null;
   /** The language the person was reading when they were first seen, kept on the new contact. */
-  readonly locale?: 'en' | 'ar';
+  readonly locale?: 'en' | 'ar' | 'fr';
 }
 
 export interface FindOrCreateResult {
@@ -602,7 +602,7 @@ export const insertContact = async (
     readonly brandId: string;
     readonly name: string;
     readonly accountId?: string | null;
-    readonly locale?: 'en' | 'ar' | null;
+    readonly locale?: 'en' | 'ar' | 'fr' | null;
     readonly timezone?: string | null;
     readonly externalId?: string | null;
   },

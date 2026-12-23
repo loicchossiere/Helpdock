@@ -282,7 +282,7 @@ export const resolveSigner = async (
   tx: DbTransaction,
   brandId: string,
   email: string,
-  options: { readonly create: boolean; readonly locale: 'en' | 'ar' },
+  options: { readonly create: boolean; readonly locale: 'en' | 'ar' | 'fr' },
 ): Promise<EmailOwner | null> => {
   const attach = async (contactId: string): Promise<EmailOwner> => {
     const { identity } = await attachVerifiedIdentity(tx, brandId, contactId, portalClaim(email));

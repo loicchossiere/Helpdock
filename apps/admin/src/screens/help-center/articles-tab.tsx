@@ -224,6 +224,7 @@ function ArticleList({
             ['any', t('helpCenter:filters.anyLanguage')],
             ['missing_ar', t('helpCenter:filters.missing_ar')],
             ['missing_en', t('helpCenter:filters.missing_en')],
+            ['missing_fr', t('helpCenter:filters.missing_fr')],
           ],
           (value) => {
             setFilters({ ...filters, language: value as LanguageFilter });

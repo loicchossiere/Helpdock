@@ -18,7 +18,8 @@
     "languages": {
       "all": "All languages",
       "en": "English",
-      "ar": "Arabic"
+      "ar": "Arabic",
+      "fr": "French"
     },
     "retention": "Search terms are kept for the search log period in Brand › Data retention. Staff visits are not counted.",
     "failed": "Insights could not be loaded.",
@@ -78,6 +79,7 @@
       "body": "Name it in one language or both. A missing name shows the other language's.",
       "english": "English name",
       "arabic": "Arabic name",
+      "french": "French name",
       "create": "Create"
     }
   },
@@ -121,6 +123,7 @@
     "anyLanguage": "Any language",
     "missing_ar": "Missing Arabic",
     "missing_en": "Missing English",
+    "missing_fr": "Missing French",
     "section": "Section: {{name}}",
     "clearSection": "Clear the section filter",
     "count": "{{shown}} of {{total}} articles"
@@ -139,13 +142,16 @@
   "languages": {
     "en": "English",
     "ar": "Arabic",
+    "fr": "French",
     "missing": {
       "en": "English missing",
-      "ar": "Arabic missing"
+      "ar": "Arabic missing",
+      "fr": "French missing"
     },
     "native": {
       "en": "English",
-      "ar": "العربية"
+      "ar": "العربية",
+      "fr": "Français"
     }
   },
   "empty": {
@@ -383,12 +389,14 @@
       "order": "Order",
       "english": "English",
       "arabic": "Arabic",
+      "french": "French",
       "address": "Address",
       "removeColumn": "Remove",
       "untitled": "New link",
       "move": "Move {{name}}",
       "englishLabel": "{{name}}, English label",
       "arabicLabel": "{{name}}, Arabic label",
+      "frenchLabel": "{{name}}, French label",
       "addressLabel": "{{name}}, address",
       "remove": "Remove {{name}}",
       "add": "Add link",

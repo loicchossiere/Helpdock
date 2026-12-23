@@ -1,5 +1,5 @@
 import type { Locale } from '@helpdock/i18n';
-import { SUPPORTED_LNGS } from '@helpdock/i18n';
+import { ADMIN_LNGS } from '@helpdock/i18n';
 import {
   JOB_TITLE_MAX_LENGTH,
   normalisePhone,
@@ -499,7 +499,7 @@ export function ProfileTab(): ReactNode {
               setChosenLocale(event.target.value as Locale);
             }}
           >
-            {SUPPORTED_LNGS.map((option) => (
+            {ADMIN_LNGS.map((option) => (
               <MenuItem key={option} value={option} lang={option}>
                 {t(`common:language.${option}`)}
               </MenuItem>

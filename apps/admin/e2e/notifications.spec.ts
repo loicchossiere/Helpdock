@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import type { Locale } from '@helpdock/i18n';
+import type { AdminLocale as Locale } from '@helpdock/i18n';
 import type { Page } from '@playwright/test';
 import { MOCK_PUSH_PERMISSION_STORAGE } from '../src/notifications/browser-push.js';
 import { MOCK_PUSH_KEY_STORAGE } from '../src/notifications/mock-api.js';

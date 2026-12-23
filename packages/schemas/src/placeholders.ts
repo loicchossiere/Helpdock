@@ -126,7 +126,7 @@ export const AGENT_PLACEHOLDERS = [
 export type AgentPlaceholder = (typeof AGENT_PLACEHOLDERS)[number];
 
 /** The language a customer reads a reply in. */
-export type ReplyLanguage = 'en' | 'ar';
+export type ReplyLanguage = 'en' | 'ar' | 'fr';
 
 /** What `users` holds about how a person appears; every field but the full name may be unset. */
 export interface AgentIdentity {

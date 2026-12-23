@@ -177,7 +177,7 @@ export class WidgetSessionService {
   async #rememberLocale(
     tx: DbTransaction,
     visitor: WidgetVisitor,
-    locale: 'en' | 'ar',
+    locale: 'en' | 'ar' | 'fr',
   ): Promise<void> {
     const contactId = visitor.verifiedContactId ?? visitor.contactId;
     if (contactId === null) {

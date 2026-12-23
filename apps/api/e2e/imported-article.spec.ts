@@ -6,7 +6,9 @@ import { HC_BRAND } from '../src/testing/help-center-site.ts';
 import { HELP_CENTER_URL } from './fixtures.ts';
 import { IMPORTED_FILE_BYTES, IMPORTED_FILE_DOWNLOAD_PATH } from './imported-article.ts';
 
-const test = base.extend<{ pageLocale: 'en' | 'ar' }>({ pageLocale: ['en', { option: true }] });
+const test = base.extend<{ pageLocale: 'en' | 'ar' | 'fr' }>({
+  pageLocale: ['en', { option: true }],
+});
 test.use({ baseURL: HELP_CENTER_URL, reducedMotion: 'reduce' });
 
 test('reads a managed imported file and the explicit unavailable-file state', async ({

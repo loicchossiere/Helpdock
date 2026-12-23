@@ -50,7 +50,7 @@ describe('routingTestRequestSchema', () => {
         .success,
     ).toBe(false);
     expect(
-      routingTestRequestSchema.safeParse({ entry: 'widget', entryId: null, language: 'fr' })
+      routingTestRequestSchema.safeParse({ entry: 'widget', entryId: null, language: 'de' })
         .success,
     ).toBe(false);
   });

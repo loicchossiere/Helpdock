@@ -121,7 +121,7 @@ function WelcomeField({
   onChange,
 }: {
   readonly label: string;
-  readonly lang: 'en' | 'ar';
+  readonly lang: 'en' | 'ar' | 'fr';
   readonly value: string;
   readonly hint: string;
   readonly error: string | undefined;

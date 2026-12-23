@@ -13,7 +13,7 @@ export const webhookDeliveryStatusEnum = pgEnum('webhook_delivery_status', [
 ]);
 
 /** Interface and content languages Helpdock ships with (REQUIREMENTS §3). */
-export const localeEnum = pgEnum('locale', ['en', 'ar']);
+export const localeEnum = pgEnum('locale', ['en', 'ar', 'fr']);
 
 /** Staff account state (DOMAIN-RULES §12). */
 export const userStatusEnum = pgEnum('user_status', ['invited', 'active', 'deactivated']);

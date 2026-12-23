@@ -70,7 +70,7 @@ export interface SettingsPanelProps {
   onExportMarkdown(): void;
 }
 
-const LOCALES: readonly HcLocale[] = ['en', 'ar'];
+const LOCALES: readonly HcLocale[] = ['en', 'ar', 'fr'];
 
 export function SettingsPanel(props: SettingsPanelProps): ReactNode {
   const t = useT();

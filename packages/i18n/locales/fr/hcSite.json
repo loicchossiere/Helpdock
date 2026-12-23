@@ -6,7 +6,8 @@
   "otherLanguage": "English",
   "languageName": {
     "en": "anglais",
-    "ar": "arabe"
+    "ar": "arabe",
+    "fr": "français"
   },
   "nav": {
     "label": "Centre d’aide",
@@ -208,7 +209,8 @@
       "messenger": "sur Messenger",
       "instagram": "sur Instagram",
       "api": "en ligne",
-      "manual": "par notre équipe"
+      "manual": "par notre équipe",
+      "portal": "sur cette page"
     },
     "list": {
       "scopeLabel": "Tickets à afficher",
@@ -232,7 +234,8 @@
       "emptySolvedTitle": "Aucun ticket résolu",
       "emptySolvedBody": "Les tickets que nous avons résolus s’affichent ici.",
       "emptySearchTitle": "Aucun ticket ne correspond à « {{q}} »",
-      "emptySearchBody": "Vérifiez l’orthographe, ou recherchez par référence, par exemple HD-1042."
+      "emptySearchBody": "Vérifiez l’orthographe, ou recherchez par référence, par exemple HD-1042.",
+      "newTicket": "Nouveau ticket"
     },
     "ticket": {
       "back": "Mes tickets",
@@ -251,7 +254,70 @@
       "truncated": "Ce message est long et n’est affiché qu’en partie.",
       "moreFiles_one": "et {{count}} autre fichier",
       "moreFiles_many": "et {{count}} autres fichiers",
-      "moreFiles_other": "et {{count}} autres fichiers"
+      "moreFiles_other": "et {{count}} autres fichiers",
+      "reply": {
+        "heading": "Répondre",
+        "label": "Votre message",
+        "coworkerNote": "Vous répondez au ticket de {{name}}. {{first}} et notre équipe verront votre nom.",
+        "send": "Envoyer la réponse",
+        "attach": "Joindre des fichiers",
+        "chosen": "Fichiers sélectionnés",
+        "errorRequired": "Écrivez un message avant de l’envoyer.",
+        "errorTooLong": "Ce message est trop long. Limitez-le à {{max}} caractères."
+      },
+      "solve": {
+        "button": "Marquer comme résolu"
+      },
+      "solved": {
+        "title": "Ce ticket est résolu",
+        "body": "Vous avez encore besoin d’aide sur ce sujet ? Répondez et nous le rouvrirons.",
+        "reply": "Répondre"
+      },
+      "rating": {
+        "label": "Êtes-vous satisfait de notre aide ?",
+        "group": "Évaluer notre aide",
+        "star": "{{n}} sur 5",
+        "thanks": "Merci. Vous avez donné la note de {{n}} sur 5.",
+        "unavailable": "Votre note n’a pas pu être enregistrée. Elle a peut-être déjà été donnée."
+      },
+      "closed": {
+        "title": "Ce ticket est fermé",
+        "body_one": "Il a été résolu il y a plus de {{count}} jour et ne peut plus être rouvert. Ouvrez un nouveau ticket et nous le relierons à celui-ci.",
+        "body_many": "Il a été résolu il y a plus de {{count}} jours et ne peut plus être rouvert. Ouvrez un nouveau ticket et nous le relierons à celui-ci.",
+        "body_other": "Il a été résolu il y a plus de {{count}} jours et ne peut plus être rouvert. Ouvrez un nouveau ticket et nous le relierons à celui-ci.",
+        "bodyNever": "Il a été résolu et ne peut plus être rouvert. Ouvrez un nouveau ticket et nous le relierons à celui-ci.",
+        "new": "Nouveau ticket à ce sujet"
+      },
+      "files": {
+        "too_many_files": "Joignez {{max}} fichiers au maximum.",
+        "file_type": "{{name}} est d’un type que nous n’acceptons pas.",
+        "file_type_any": "L’un des fichiers est d’un type que nous n’acceptons pas.",
+        "file_too_large": "{{name}} dépasse la taille autorisée.",
+        "file_too_large_any": "L’un des fichiers dépasse la taille autorisée.",
+        "chosen": "Sélection : {{names}}"
+      }
+    },
+    "newTicket": {
+      "title": "Nouveau ticket",
+      "department": "De quoi s’agit-il ?",
+      "subject": "Objet",
+      "message": "Comment pouvons-nous vous aider ?",
+      "private": "Je suis la seule personne à voir ce ticket",
+      "privateNote": "Les personnes de {{company}} ne le verront pas.",
+      "attach": "Joindre des fichiers",
+      "cancel": "Annuler",
+      "send": "Envoyer",
+      "replyTo": "Nous répondons à {{email}} et ici.",
+      "about": "Ce ticket sera relié à {{reference}}.",
+      "errorSubject": "Ajoutez un objet, quelques mots suffisent.",
+      "errorMessage": "Dites-nous ce dont vous avez besoin.",
+      "errorDepartment": "Choisissez le sujet de votre demande.",
+      "errorTooLong": "Ce texte est trop long.",
+      "errorRequired": "Remplissez ce champ.",
+      "errorInvalid": "Choisissez l’une des options proposées.",
+      "choose": "Choisir une option",
+      "unavailableTitle": "Il n’est pas possible d’ouvrir un ticket ici",
+      "unavailableBody": "Écrivez-nous plutôt depuis la page de contact."
     }
   }
 }

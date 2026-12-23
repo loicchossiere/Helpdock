@@ -17,7 +17,7 @@ import { enqueueArticleChanged, enqueueStructureChanged } from './events.js';
 import type { HelpCenterRepository } from './help-center.repository.js';
 import { HelpCenterFailure } from './help-center-failure.js';
 import { resolveSlug } from './slugs.js';
-import { toArticleSummary, toCategory, toSection } from './views.js';
+import { inEach, toArticleSummary, toCategory, toSection } from './views.js';
 
 /**
  * The Articles tab's tree (M5-01): categories and sections, their order, and
@@ -76,14 +76,14 @@ export class HelpCenterStructureService {
     }
     const slug = await resolveSlug(tx, this.#repository, 'categories', {
       chosen: request.slug,
-      from: request.names.en || request.names.ar,
+      from: request.names.en || request.names.fr || request.names.ar,
       fallback: 'category',
     });
     const row = await this.#repository.insertCategory(tx, {
       brandId,
       slug,
-      names: request.names,
-      descriptions: request.descriptions ?? { en: '', ar: '' },
+      names: inEach(request.names),
+      descriptions: inEach(request.descriptions ?? {}),
       position: await this.#repository.nextPosition(tx, 'categories', null),
     });
 
@@ -111,8 +111,8 @@ export class HelpCenterStructureService {
             exceptId: id,
           });
     const row = await this.#repository.updateCategory(tx, id, {
-      ...(request.names === undefined ? {} : { names: request.names }),
-      ...(request.descriptions === undefined ? {} : { descriptions: request.descriptions }),
+      ...(request.names === undefined ? {} : { names: inEach(request.names) }),
+      ...(request.descriptions === undefined ? {} : { descriptions: inEach(request.descriptions) }),
       ...(slug === undefined ? {} : { slug }),
     });
 
@@ -141,14 +141,14 @@ export class HelpCenterStructureService {
     }
     const slug = await resolveSlug(tx, this.#repository, 'sections', {
       chosen: request.slug,
-      from: request.names.en || request.names.ar,
+      from: request.names.en || request.names.fr || request.names.ar,
       fallback: 'section',
     });
     const row = await this.#repository.insertSection(tx, {
       brandId,
       categoryId: request.categoryId,
       slug,
-      names: request.names,
+      names: inEach(request.names),
       position: await this.#repository.nextPosition(tx, 'sections', request.categoryId),
     });
 
@@ -176,7 +176,7 @@ export class HelpCenterStructureService {
             exceptId: id,
           });
     const row = await this.#repository.updateSection(tx, id, {
-      ...(request.names === undefined ? {} : { names: request.names }),
+      ...(request.names === undefined ? {} : { names: inEach(request.names) }),
       ...(slug === undefined ? {} : { slug }),
     });
 

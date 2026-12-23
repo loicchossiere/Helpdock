@@ -121,8 +121,8 @@ function LinkTable({
   const reader = useReaderLocale();
   const headingId = useId();
   const columns = canManage
-    ? '32px minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.4fr) 32px'
-    : 'minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.4fr)';
+    ? '32px minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.4fr) 32px'
+    : 'minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.4fr)';
 
   const update = (index: number, patch: Partial<HcLink>): void => {
     onChange(rows.map((row, at) => (at === index ? { ...row, ...patch } : row)));
@@ -168,6 +168,7 @@ function LinkTable({
           ) : null}
           <Box role="columnheader">{t('helpCenter:site.links.english')}</Box>
           <Box role="columnheader">{t('helpCenter:site.links.arabic')}</Box>
+          <Box role="columnheader">{t('helpCenter:site.links.french')}</Box>
           <Box role="columnheader">{t('helpCenter:site.links.address')}</Box>
           {canManage ? (
             <Box role="columnheader">
@@ -242,6 +243,23 @@ function LinkTable({
                       'aria-label': t('helpCenter:site.links.arabicLabel', { name }),
                       lang: 'ar',
                       dir: 'rtl',
+                      maxLength: 60,
+                    },
+                  }}
+                />
+              </Box>
+              <Box role="cell" sx={cell}>
+                <TextField
+                  size="small"
+                  fullWidth
+                  value={row.labelFr ?? ''}
+                  disabled={!canManage}
+                  onChange={(event) => update(index, { labelFr: event.target.value })}
+                  slotProps={{
+                    htmlInput: {
+                      'aria-label': t('helpCenter:site.links.frenchLabel', { name }),
+                      lang: 'fr',
+                      dir: 'ltr',
                       maxLength: 60,
                     },
                   }}

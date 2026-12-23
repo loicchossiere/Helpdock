@@ -20,7 +20,7 @@ const filled = (text: string | null): text is string => text !== null && text.tr
 
 /**
  * M6-04: what `/start` asks before the contact's language is known, so it
- * names both: the bot's own text when it has one, else the catalog's.
+ * names each one: the bot's own text when it has one, else the catalog's.
  */
 export const languagePromptText = (bot: Pick<TelegramBot, 'languagePrompt'>): string =>
   filled(bot.languagePrompt) ? bot.languagePrompt : defaultLanguagePrompt();
@@ -30,7 +30,8 @@ export const welcomeText = (
   bot: Pick<TelegramBot, 'welcomeEn' | 'welcomeAr'>,
   locale: Locale,
 ): string => {
-  const own = locale === 'ar' ? bot.welcomeAr : bot.welcomeEn;
+  // No French field of its own yet: the catalog's French beats the brand's English.
+  const own = { en: bot.welcomeEn, ar: bot.welcomeAr, fr: null }[locale];
   return filled(own) ? own : telegramText(locale)('bot.welcome');
 };
 

@@ -1,4 +1,4 @@
-import type { Locale } from '@helpdock/i18n';
+import type { AdminLocale as Locale } from '@helpdock/i18n';
 import { expect, type Locator, type Page } from '@playwright/test';
 import { MOCK_EMAIL, MOCK_PASSWORD, MOCK_TOTP_CODE } from '../src/auth/mock-api.js';
 import { SETTINGS_ENTRIES, settingsGroupLabelKey } from '../src/shell/settings-nav.js';

@@ -26,7 +26,7 @@ export function AISuggestionCard({
   readonly title: string;
   readonly caption?: string | undefined;
   /** The text's language, for `lang` and `dir`. */
-  readonly lang: 'en' | 'ar';
+  readonly lang: 'en' | 'ar' | 'fr';
   readonly text: string;
   readonly acceptLabel: string;
   readonly discardLabel: string;

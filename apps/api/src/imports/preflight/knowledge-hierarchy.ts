@@ -29,7 +29,7 @@ type KnowledgeRecord = Extract<ImportRecord, { entity: KnowledgeEntity }>;
 type KnowledgeNode = ImportHierarchyNode & {
   containerKey: string | null;
   destinationId: string | null;
-  locale: 'en' | 'ar' | null;
+  locale: 'en' | 'ar' | 'fr' | null;
   ownsDestination: boolean;
 };
 type Issue = Exclude<ReferenceIssue['code'], 'reference-self'>;

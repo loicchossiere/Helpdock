@@ -9,13 +9,13 @@ import { BROKEN_POW_BRAND, CLOSED_BRAND, OPEN_BRAND, POW_BRAND, REFERENCE } from
  * the closed page, and axe on each.
  */
 
-const test = base.extend<{ pageLocale: 'en' | 'ar' }>({
+const test = base.extend<{ pageLocale: 'en' | 'ar' | 'fr' }>({
   pageLocale: ['en', { option: true }],
 });
 
 test.use({ reducedMotion: 'reduce' });
 
-const strings = (locale: 'en' | 'ar') => {
+const strings = (locale: 'en' | 'ar' | 'fr') => {
   const t = createI18n({ lng: locale }).getFixedT(locale, 'webform');
   return (key: string, options?: Record<string, unknown>): string =>
     (t as unknown as (key: string, options?: Record<string, unknown>) => string)(key, options);
@@ -28,7 +28,7 @@ async function violations(page: Page): Promise<string[]> {
   return result.violations.map((violation) => `${violation.id}: ${violation.help}`);
 }
 
-const open = async (page: Page, locale: 'en' | 'ar', brand = OPEN_BRAND): Promise<void> => {
+const open = async (page: Page, locale: 'en' | 'ar' | 'fr', brand = OPEN_BRAND): Promise<void> => {
   await page.goto(`/contact/${brand}?lang=${locale}`);
 };
 

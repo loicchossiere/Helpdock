@@ -22,7 +22,7 @@ describe('parseSitePath', () => {
   });
 
   it.each([
-    ['/fr', null],
+    ['/de', null],
     ['/en/articles/Not_A_Slug', 'en'],
     ['/en/articles/refunds/extra', 'en'],
     ['/en/whatever/refunds', 'en'],

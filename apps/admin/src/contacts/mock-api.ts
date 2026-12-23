@@ -83,7 +83,7 @@ interface MockContact {
   id: string;
   name: string;
   accountId: string | null;
-  locale: 'en' | 'ar' | null;
+  locale: 'en' | 'ar' | 'fr' | null;
   timezone: string | null;
   externalId: string | null;
   custom: Record<string, unknown>;

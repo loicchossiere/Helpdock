@@ -150,10 +150,10 @@ export const knowledgeSyncLog = pgTable(
 
 export type KnowledgeSyncLogRow = typeof knowledgeSyncLog.$inferSelect;
 
-/** `arabic` for Arabic chunks, `english` for the rest, as the help center index does. */
+/** `arabic` for Arabic chunks, `french` for French ones, `english` for the rest, as the help center index does. */
 const chunkSearch = (): SQL =>
   sql.raw(
-    `to_tsvector(case when "locale" = 'ar' then 'arabic'::regconfig else 'english'::regconfig end, "content")`,
+    `to_tsvector(case "locale" when 'ar' then 'arabic'::regconfig when 'fr' then 'french'::regconfig else 'english'::regconfig end, "content")`,
   );
 
 /**

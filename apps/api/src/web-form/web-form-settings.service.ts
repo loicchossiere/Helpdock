@@ -145,6 +145,7 @@ export class WebFormSettingsService {
       thankYou: {
         en: row?.thankYou.en ?? defaultThankYou('en'),
         ar: row?.thankYou.ar ?? defaultThankYou('ar'),
+        fr: row?.thankYou.fr ?? defaultThankYou('fr'),
       },
       fields: resolveFields(row?.fields ?? [], defs),
       updatedAt: row?.updatedAt.toISOString() ?? null,
@@ -156,7 +157,10 @@ export class WebFormSettingsService {
  * The catalog's default is not stored, so a brand that keeps it follows the
  * shipped wording as it improves — as the auto-reply templates do.
  */
-const thankYouToStore = (thankYou: WebFormThankYou): { en?: string; ar?: string } => ({
+const thankYouToStore = (thankYou: WebFormThankYou): { en?: string; ar?: string; fr?: string } => ({
   ...(thankYou.en === defaultThankYou('en') ? {} : { en: thankYou.en }),
   ...(thankYou.ar === defaultThankYou('ar') ? {} : { ar: thankYou.ar }),
+  ...(thankYou.fr === undefined || thankYou.fr === defaultThankYou('fr')
+    ? {}
+    : { fr: thankYou.fr }),
 });

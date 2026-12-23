@@ -12,6 +12,7 @@
   "language": {
     "en": "English",
     "ar": "العربية",
+    "fr": "Français",
     "switchTo": "التبديل إلى {{language}}"
   },
   "placeholder": {

@@ -1,4 +1,4 @@
-import { createI18n, type Locale, NAMESPACES } from '@helpdock/i18n';
+import { createI18n, type AdminLocale as Locale, NAMESPACES } from '@helpdock/i18n';
 
 const instances = new Map<Locale, ReturnType<typeof createI18n>>();
 

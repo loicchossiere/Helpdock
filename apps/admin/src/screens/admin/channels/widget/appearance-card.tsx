@@ -287,6 +287,15 @@ export function AppearanceCard({
               }}
             />
           </Field>
+          <Field id={`${id}-greeting-fr`} label={t('channels:widget.appearance.greetingFr')}>
+            <TextField
+              id={`${id}-greeting-fr`}
+              size="small"
+              value={draft.greetingFr ?? ''}
+              onChange={(event) => set('greetingFr', event.target.value)}
+              slotProps={{ htmlInput: { dir: 'auto', lang: 'fr', maxLength: 280 } }}
+            />
+          </Field>
         </Box>
       </Box>
     </SectionCard>

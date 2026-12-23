@@ -20,14 +20,14 @@ const BRAND = '0192c3f0-1a2b-7c3d-8e4f-0000000000b1';
 const BASE = `/hc/${BRAND}`;
 const PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 
-const test = base.extend<{ pageLocale: 'en' | 'ar' }>({
+const test = base.extend<{ pageLocale: 'en' | 'ar' | 'fr' }>({
   pageLocale: ['en', { option: true }],
 });
 
 test.use({ reducedMotion: 'reduce', baseURL: HELP_CENTER_PORTAL_URL });
 test.describe.configure({ mode: 'serial' });
 
-const strings = (locale: 'en' | 'ar') => {
+const strings = (locale: 'en' | 'ar' | 'fr') => {
   const t = createI18n({ lng: locale }).getFixedT(locale, 'hcSite');
   return (key: string, options?: Record<string, unknown>): string =>
     (t as unknown as (key: string, options?: Record<string, unknown>) => string)(key, options);
@@ -56,7 +56,7 @@ test.beforeEach(async ({ context }) => {
   await context.addCookies(session);
 });
 
-const open = (page: Page, locale: 'en' | 'ar', reference: string) =>
+const open = (page: Page, locale: 'en' | 'ar' | 'fr', reference: string) =>
   page.goto(`${BASE}/tickets/${reference}?lang=${locale}`);
 
 test('refuses an empty reply, then sends one with a file and lands on it', async ({

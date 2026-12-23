@@ -107,7 +107,7 @@ export const pauseDateEnd = (
   return value > max ? { problem: 'tooFar' } : { problem: null, end };
 };
 
-const FORMAT_TAG: Record<Locale, string> = { en: 'en-GB', ar: 'ar-u-nu-latn' };
+const FORMAT_TAG: Record<Locale, string> = { en: 'en-GB', ar: 'ar-u-nu-latn', fr: 'fr-FR' };
 
 /**
  * "17:00" for a time today, "Tue 27 Oct, 09:00" for another day: Latin digits

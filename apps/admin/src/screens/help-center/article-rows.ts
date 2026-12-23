@@ -14,7 +14,7 @@ import type {
  * without drawing it.
  */
 
-export type LanguageFilter = 'any' | 'missing_ar' | 'missing_en';
+export type LanguageFilter = 'any' | 'missing_ar' | 'missing_en' | 'missing_fr';
 
 export interface ArticleFilters {
   readonly q: string;
@@ -32,13 +32,13 @@ export const NO_FILTERS: ArticleFilters = {
   sectionId: null,
 };
 
-export const HC_LOCALES: readonly HcLocale[] = ['en', 'ar'];
+export const HC_LOCALES: readonly HcLocale[] = ['en', 'ar', 'fr'];
 
-/** The name in `locale`, else in the other language: a category named in Arabic alone still has a name. */
+/** The name in `locale`, else in another language: a category named in Arabic alone still has a name. */
 export const nameIn = (
-  names: { readonly en: string; readonly ar: string },
+  names: { readonly en: string; readonly ar: string; readonly fr?: string | undefined },
   locale: HcLocale,
-): string => names[locale] || names[locale === 'en' ? 'ar' : 'en'];
+): string => names[locale] || names.en || names.fr || names.ar;
 
 /**
  * The version a row speaks for: the brand's default language when it has
@@ -90,7 +90,9 @@ export const filterArticles = (
         ? !hasLocale(article, 'ar')
         : filters.language === 'missing_en'
           ? !hasLocale(article, 'en')
-          : true,
+          : filters.language === 'missing_fr'
+            ? !hasLocale(article, 'fr')
+            : true,
     )
     .sort(
       (a, b) =>

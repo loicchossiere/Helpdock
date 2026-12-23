@@ -174,7 +174,8 @@
     },
     "contactLanguage": {
       "en": "{{name}}'s language is English",
-      "ar": "{{name}}'s language is Arabic"
+      "ar": "{{name}}'s language is Arabic",
+      "fr": "{{name}}'s language is French"
     },
     "fellBack": "The Arabic variant is empty, so English is used",
     "useEnglish": "Use English",

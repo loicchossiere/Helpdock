@@ -66,9 +66,9 @@ export const hcSearchDocuments = pgTable(
     ),
     search: tsvector('search').generatedAlwaysAs(
       (): SQL =>
-        sql.raw(`setweight(to_tsvector(case when "locale" = 'ar' then 'arabic'::regconfig else 'english'::regconfig end, "title"), 'A')
-      || setweight(to_tsvector(case when "locale" = 'ar' then 'arabic'::regconfig else 'english'::regconfig end, "description"), 'B')
-      || setweight(to_tsvector(case when "locale" = 'ar' then 'arabic'::regconfig else 'english'::regconfig end, "body_text"), 'C')`),
+        sql.raw(`setweight(to_tsvector("public"."hd_locale_regconfig"("locale"), "title"), 'A')
+      || setweight(to_tsvector("public"."hd_locale_regconfig"("locale"), "description"), 'B')
+      || setweight(to_tsvector("public"."hd_locale_regconfig"("locale"), "body_text"), 'C')`),
     ),
     /** The version's `changed_at` this row was built from; a re-index skips a row already current. */
     sourceChangedAt: timestamp('source_changed_at', { withTimezone: true }).notNull(),

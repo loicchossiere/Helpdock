@@ -79,12 +79,13 @@ describe('transcribe', () => {
 });
 
 describe('localeOfLanguage', () => {
-  it('maps the names Whisper uses to the two catalogs', () => {
+  it('maps the names Whisper uses to the catalogs', () => {
     expect(localeOfLanguage('Arabic')).toBe('ar');
     expect(localeOfLanguage('ar')).toBe('ar');
     expect(localeOfLanguage('english')).toBe('en');
     expect(localeOfLanguage('en')).toBe('en');
-    expect(localeOfLanguage('french')).toBeNull();
+    expect(localeOfLanguage('french')).toBe('fr');
+    expect(localeOfLanguage('german')).toBeNull();
     expect(localeOfLanguage(null)).toBeNull();
   });
 });

@@ -256,7 +256,7 @@ export function PrioritiesTab(): ReactNode {
           </TableHead>
           <TableBody role="rowgroup" sx={{ [NARROW]: { display: 'block' } }}>
             {PRIORITY_KEYS.map((priority) => {
-              const overridden = showsDefault(draft, priority, locale);
+              const overridden = showsDefault(draft, priority, locale === 'ar' ? 'ar' : 'en');
 
               return (
                 <TableRow
@@ -305,7 +305,7 @@ export function PrioritiesTab(): ReactNode {
                       }}
                     >
                       <Pill tone={PRIORITY_TONE[priority]} solid={priority === 'urgent'}>
-                        {pillName(draft, priority, locale)}
+                        {pillName(draft, priority, locale === 'ar' ? 'ar' : 'en')}
                       </Pill>
                       {overridden ? (
                         <Typography variant="caption" sx={{ color: 'text.secondary' }}>

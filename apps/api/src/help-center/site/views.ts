@@ -97,8 +97,6 @@ const RELATED_COUNT = 3;
 /** How many categories the header names before it would crowd the search. */
 const HEADER_CATEGORIES = 5;
 
-const OTHER: Readonly<Record<HcLocale, HcLocale>> = { en: 'ar', ar: 'en' };
-
 const tOf = (context: PageContext): Translate => translator(context.locale);
 
 /** A page's own link (`links`) as the absolute address search engines are given (`seo`). */
@@ -156,7 +154,7 @@ const help = (context: PageContext, articleId: string | null, preview = false): 
 
 interface ChromeOptions {
   readonly head: HeadView;
-  readonly otherLocaleHref: string;
+  readonly localeHref: (to: HcLocale) => string;
   readonly headerSearch: boolean;
   readonly nav: boolean;
   readonly currentCategoryId?: string;
@@ -170,8 +168,13 @@ interface ChromeOptions {
 const chrome = (context: PageContext, options: ChromeOptions): ChromeView => {
   const { config, links, locale } = context;
   const t = tOf(context);
-  const label = (link: { labelEn: string; labelAr: string }) =>
-    (locale === 'ar' ? link.labelAr || link.labelEn : link.labelEn || link.labelAr) ?? '';
+  const label = (link: { labelEn: string; labelAr: string; labelFr?: string | undefined }) =>
+    (locale === 'ar' && link.labelAr) ||
+    (locale === 'fr' && link.labelFr) ||
+    link.labelEn ||
+    link.labelAr ||
+    link.labelFr ||
+    '';
   const nav: NavLink[] = options.nav
     ? context.tree.slice(0, HEADER_CATEGORIES).map((category) => ({
         label: category.name,
@@ -193,7 +196,7 @@ const chrome = (context: PageContext, options: ChromeOptions): ChromeView => {
       : [],
     footerLinks: config.links.footer.map((link) => ({ label: label(link), url: link.url })),
     headerSearch: options.headerSearch,
-    otherLocaleHref: options.otherLocaleHref,
+    localeHref: options.localeHref,
     staff: context.staff,
     internalOnly: config.access === 'internal_only',
     themeCss: themeStylesheet(config.theme),
@@ -280,7 +283,7 @@ export const renderHome = (context: PageContext, popular: readonly PopularArticl
         description: t('meta.description', { brand: config.brandName }),
         canonical: indexable(context) ? url : null,
         alternates: indexable(context)
-          ? alternatesFor(['en', 'ar'], config.defaultLocale, (other) => seo.home(other), seo)
+          ? alternatesFor(['en', 'ar', 'fr'], config.defaultLocale, (other) => seo.home(other), seo)
           : [],
         noindex: !indexable(context),
         og: indexable(context) ? { type: 'website', image: chromeLogo(context) } : null,
@@ -295,7 +298,7 @@ export const renderHome = (context: PageContext, popular: readonly PopularArticl
             ]
           : [],
       },
-      otherLocaleHref: links.home(OTHER[locale]),
+      localeHref: (to) => links.home(to),
       headerSearch: false,
       nav: true,
       widget: true,
@@ -357,7 +360,7 @@ export const renderCategory = (context: PageContext, slug: string): Rendered | n
       head: listingHead(context, category.name, category.description, url, crumbs, (other) =>
         context.seo.category(other, slug),
       ),
-      otherLocaleHref: links.category(OTHER[locale], slug),
+      localeHref: (to) => links.category(to, slug),
       headerSearch: true,
       nav: true,
       currentCategoryId: category.id,
@@ -402,7 +405,7 @@ export const renderSection = (context: PageContext, slug: string): Rendered | nu
       head: listingHead(context, section.name, category.description, url, crumbs, (other) =>
         context.seo.section(other, slug),
       ),
-      otherLocaleHref: links.section(OTHER[locale], slug),
+      localeHref: (to) => links.section(to, slug),
       headerSearch: true,
       nav: true,
       currentCategoryId: category.id,
@@ -449,7 +452,9 @@ const listingHead = (
         ? tOf(context)('meta.description', { brand: config.brandName })
         : description,
     canonical: open ? url : null,
-    alternates: open ? alternatesFor(['en', 'ar'], config.defaultLocale, hrefIn, context.seo) : [],
+    alternates: open
+      ? alternatesFor(['en', 'ar', 'fr'], config.defaultLocale, hrefIn, context.seo)
+      : [],
     noindex: !open,
     og: open ? { type: 'website', image: chromeLogo(context) } : null,
     jsonLd: open
@@ -579,7 +584,7 @@ export const renderArticle = (
             ]
           : [],
       },
-      otherLocaleHref: links.article(OTHER[locale], article.slug),
+      localeHref: (to) => links.article(to, article.slug),
       headerSearch: true,
       nav: true,
       currentCategoryId: article.category.id,
@@ -650,7 +655,7 @@ export const renderPreview = (context: PageContext, article: PreviewArticle): Re
         ...stateHead(context, 'preview.label'),
         title: `${t('preview.label')} · ${article.title}`,
       },
-      otherLocaleHref: `${links.article(OTHER[locale], article.slug)}?preview=1`,
+      localeHref: (to) => `${links.article(to, article.slug)}?preview=1`,
       headerSearch: true,
       nav: true,
       currentCategoryId: article.category.id,
@@ -726,7 +731,7 @@ export const renderSearch = (
         ...stateHead(context, 'search.title'),
         title: `${query.q === '' ? t('search.title') : query.q} · ${siteName(context)}`,
       },
-      otherLocaleHref: links.search(OTHER[locale], { q: query.q }),
+      localeHref: (to) => links.search(to, { q: query.q }),
       headerSearch: false,
       nav: true,
       widget: true,
@@ -772,7 +777,7 @@ export const renderNotFound = (
     context,
     {
       head: stateHead(context, 'states.notFound.title'),
-      otherLocaleHref: links.home(OTHER[locale]),
+      localeHref: (to) => links.home(to),
       headerSearch: false,
       nav: false,
       widget: false,
@@ -804,7 +809,7 @@ export const renderGone = (context: PageContext, gone: GoneArticle | null): Rend
     context,
     {
       head: stateHead(context, 'states.gone.title'),
-      otherLocaleHref: links.home(OTHER[locale]),
+      localeHref: (to) => links.home(to),
       headerSearch: false,
       nav: false,
       widget: false,
@@ -837,7 +842,7 @@ export const renderWall = (context: PageContext, returnPath: string): Rendered =
     context,
     {
       head: stateHead(context, 'states.wall.title'),
-      otherLocaleHref: links.home(OTHER[locale]),
+      localeHref: (to) => links.home(to),
       headerSearch: false,
       nav: false,
       widget: false,
@@ -860,7 +865,7 @@ export const renderPortalPage = (
   context: PageContext,
   page: {
     readonly titleKey: string;
-    readonly otherLocaleHref: string;
+    readonly localeHref: (to: HcLocale) => string;
     readonly main: string;
     readonly status?: number;
     readonly css: string;
@@ -871,7 +876,7 @@ export const renderPortalPage = (
     context,
     {
       head: stateHead(context, page.titleKey),
-      otherLocaleHref: page.otherLocaleHref,
+      localeHref: page.localeHref,
       headerSearch: false,
       nav: true,
       widget: false,

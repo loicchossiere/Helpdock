@@ -1,4 +1,4 @@
-import { resources, SUPPORTED_LNGS } from '@helpdock/i18n';
+import { ADMIN_LNGS, resources } from '@helpdock/i18n';
 import { describe, expect, it } from 'vitest';
 import { ROUTES } from '../app/route-paths.js';
 import { ACCOUNT_TABS } from '../screens/account/account-page.tsx';
@@ -176,7 +176,7 @@ describe('the page registry and the routes', () => {
   });
 });
 
-const lookup = (lng: (typeof SUPPORTED_LNGS)[number], key: string): unknown => {
+const lookup = (lng: (typeof ADMIN_LNGS)[number], key: string): unknown => {
   const [namespace = '', ...path] = key.split(/[:.]/);
   return path.reduce<unknown>(
     (node, part) =>
@@ -188,7 +188,7 @@ const lookup = (lng: (typeof SUPPORTED_LNGS)[number], key: string): unknown => {
 };
 
 describe('the page registry and the catalogs', () => {
-  it.each(SUPPORTED_LNGS)('has every title and keyword list in %s', (lng) => {
+  it.each(ADMIN_LNGS)('has every title and keyword list in %s', (lng) => {
     const missing = PAGES.flatMap((page) => [
       ...page.title.filter((key) => typeof lookup(lng, key) !== 'string'),
       ...(typeof lookup(lng, `admin:palette.keywords.${page.id}`) === 'string'
@@ -201,7 +201,7 @@ describe('the page registry and the catalogs', () => {
 
   it('has keywords for no page that is gone', () => {
     const ids = new Set(PAGES.map((page) => page.id));
-    for (const lng of SUPPORTED_LNGS) {
+    for (const lng of ADMIN_LNGS) {
       const keywords = lookup(lng, 'admin:palette.keywords') as Record<string, string>;
       expect(Object.keys(keywords).filter((id) => !ids.has(id))).toEqual([]);
     }

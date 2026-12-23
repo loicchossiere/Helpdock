@@ -1,5 +1,5 @@
 import { type CaptchaRenderConfig, escapeHtml, type PowChallenge } from '@helpdock/channels';
-import { createI18n, dir, type Locale } from '@helpdock/i18n';
+import { createI18n, dir, LANGUAGE_NAMES, type Locale, SUPPORTED_LNGS } from '@helpdock/i18n';
 import {
   WEB_FORM_REFERENCE_PLACEHOLDER,
   type WebFormFieldError,
@@ -92,7 +92,13 @@ export const POW_CHALLENGE_PATH = '/challenge';
 /** A DOM id for a field reference: `custom:order_number` → `wf-custom-order_number`. */
 export const fieldId = (field: string): string => `wf-${field.replace(/[^a-z0-9_-]/gi, '-')}`;
 
-const OTHER_LOCALE: Readonly<Record<Locale, Locale>> = { en: 'ar', ar: 'en' };
+const languageLinks = (view: PageView): string =>
+  SUPPORTED_LNGS.filter((to) => to !== view.locale)
+    .map(
+      (to) =>
+        `<a class="hd-lang" href="${escapeHtml(langHref(view.path, to))}" lang="${to}" hreflang="${to}">${escapeHtml(LANGUAGE_NAMES[to])}</a>`,
+    )
+    .join('');
 
 const ALERT_ICON =
   '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>';
@@ -131,7 +137,6 @@ const langHref = (path: string, locale: Locale): string => `${path}?${LANG_FIELD
 const header = (view: PageView, t: Translate): string => {
   const brand = view.brandName ?? '';
   const initial = escapeHtml(Array.from(brand.trim())[0]?.toUpperCase() ?? 'H');
-  const other = OTHER_LOCALE[view.locale];
   const home = view.helpCenterHref ?? langHref(view.path, view.locale);
   const helpCenter =
     view.helpCenterHref === null
@@ -141,7 +146,7 @@ const header = (view: PageView, t: Translate): string => {
   return `<header class="hd-header">
 <a class="hd-brand" href="${escapeHtml(home)}"><span class="hd-mark" aria-hidden="true">${initial}</span>${escapeHtml(brand)}</a>
 <nav class="hd-nav" aria-label="${escapeHtml(t('nav.label'))}">${helpCenter}<a href="${escapeHtml(langHref(view.path, view.locale))}" aria-current="page">${escapeHtml(t('nav.contact'))}</a></nav>
-<a class="hd-lang" href="${escapeHtml(langHref(view.path, other))}" lang="${other}" hreflang="${other}">${escapeHtml(t('otherLanguage'))}</a>
+${languageLinks(view)}
 </header>`;
 };
 

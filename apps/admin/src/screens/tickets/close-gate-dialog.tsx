@@ -111,7 +111,7 @@ function GateField({
 }: {
   readonly def: CustomFieldDef;
   readonly draft: CustomDraft;
-  readonly locale: 'en' | 'ar';
+  readonly locale: 'en' | 'ar' | 'fr';
   onDraft(next: CustomDraft): void;
 }): ReactNode {
   const t = useT();

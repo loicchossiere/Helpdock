@@ -52,7 +52,8 @@ describe('the widget catalogs', () => {
 describe('locale and direction', () => {
   it('takes the page language when it is shipped, else the brand default', () => {
     expect(pickLocale('ar-SA', 'en')).toBe('ar');
-    expect(pickLocale('fr', 'ar')).toBe('ar');
+    expect(pickLocale('fr-FR', 'ar')).toBe('fr');
+    expect(pickLocale('de', 'ar')).toBe('ar');
     expect(pickLocale(null, 'en')).toBe('en');
   });
 

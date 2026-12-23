@@ -18,7 +18,7 @@
  * the real transport translates in `map.ts`, so the UI never sees a wire shape.
  */
 
-export type WidgetLocale = 'en' | 'ar';
+export type WidgetLocale = 'en' | 'ar' | 'fr';
 
 /** R §4.6: the four modes an admin picks per brand (M4-05). */
 export type WidgetMode = 'chat' | 'chat_articles' | 'helpcenter' | 'form';

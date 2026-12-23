@@ -174,7 +174,7 @@ export interface HourRow {
 
 export interface SearchRow {
   readonly query: string;
-  readonly locale: 'en' | 'ar';
+  readonly locale: 'en' | 'ar' | 'fr';
   readonly searches: number;
   readonly zeroResults: number;
   readonly opened: number;
@@ -574,7 +574,7 @@ export class ReportsRepository {
   ): Promise<SearchRow[]> {
     const rows = await tx.execute<{
       query: string;
-      locale: 'en' | 'ar';
+      locale: 'en' | 'ar' | 'fr';
       searches: Numeric;
       zero_results: Numeric;
       opened: Numeric;

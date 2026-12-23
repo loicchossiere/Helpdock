@@ -33,7 +33,7 @@ export interface TemplateSubject {
   /** M14-12: the ticket's department, in the reply's language. Absent leaves `{{department.name}}` spelled out. */
   readonly department?: { readonly name: string } | undefined;
   /** The language the reply is written in, which picks the job title. Default `en`. */
-  readonly language?: 'en' | 'ar' | undefined;
+  readonly language?: 'en' | 'ar' | 'fr' | undefined;
 }
 
 /**

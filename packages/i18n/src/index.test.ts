@@ -1,12 +1,25 @@
 import { describe, expect, it } from 'vitest';
 import {
+  ADMIN_LNGS,
   createI18n,
   defaultLanguagePrompt,
   dir,
   NAMESPACES,
   resources,
-  SUPPORTED_LNGS,
 } from './index.js';
+
+/** What a customer reads; the staff app stays in English and Arabic. */
+const CUSTOMER_NAMESPACES = [
+  'csat',
+  'email',
+  'hcSite',
+  'meta',
+  'telegram',
+  'ticket',
+  'unsubscribe',
+  'webform',
+  'widget',
+] as const;
 
 describe('dir', () => {
   it.each([
@@ -34,7 +47,7 @@ describe('createI18n', () => {
     expect(i18n.t('actions.cancel')).toBe('Cancel');
   });
 
-  it.each(SUPPORTED_LNGS.flatMap((lng) => NAMESPACES.map((ns) => [lng, ns] as const)))(
+  it.each(ADMIN_LNGS.flatMap((lng) => NAMESPACES.map((ns) => [lng, ns] as const)))(
     'has %s loaded for the %s namespace',
     (lng, namespace) => {
       const i18n = createI18n({ lng });
@@ -42,6 +55,15 @@ describe('createI18n', () => {
       expect(Object.keys(i18n.getResourceBundle(lng, namespace) ?? {})).not.toEqual([]);
     },
   );
+
+  it('speaks French on the customer surfaces and English on the staff ones', () => {
+    const i18n = createI18n({ lng: 'fr' });
+
+    for (const namespace of CUSTOMER_NAMESPACES) {
+      expect(Object.keys(i18n.getResourceBundle('fr', namespace) ?? {}), namespace).not.toEqual([]);
+    }
+    expect(i18n.t('actions.cancel')).toBe('Cancel');
+  });
 
   it('translates with the namespace prefix', () => {
     const i18n = createI18n({ lng: 'ar' });
@@ -96,8 +118,10 @@ describe('English plural selection', () => {
 });
 
 describe('defaultLanguagePrompt', () => {
-  it('asks in both languages at once, English first, because nobody has chosen yet', () => {
-    expect(defaultLanguagePrompt()).toBe('Choose your language · اختر لغتك');
+  it('asks in every language at once, English first, because nobody has chosen yet', () => {
+    expect(defaultLanguagePrompt()).toBe(
+      'Choose your language · اختر لغتك · Choisissez votre langue',
+    );
   });
 });
 

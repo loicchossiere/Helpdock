@@ -72,7 +72,7 @@ const RATING_WORDS = [
 ] as const;
 
 const dayMonth = (date: Date, locale: Locale): string =>
-  new Intl.DateTimeFormat(locale === 'ar' ? 'ar-u-nu-latn' : 'en-GB', {
+  new Intl.DateTimeFormat(locale === 'ar' ? 'ar-u-nu-latn' : locale === 'fr' ? 'fr-FR' : 'en-GB', {
     day: 'numeric',
     month: 'short',
     timeZone: 'UTC',

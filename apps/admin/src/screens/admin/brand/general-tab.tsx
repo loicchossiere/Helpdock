@@ -32,7 +32,7 @@ const draftOf = (brand: Brand): Draft => ({
   timezone: brand.timezone,
 });
 
-const LOCALES: readonly Locale[] = ['en', 'ar'];
+const LOCALES: readonly Locale[] = ['en', 'ar', 'fr'];
 
 export function GeneralTab(): ReactNode {
   const t = useT();

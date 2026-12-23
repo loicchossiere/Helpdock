@@ -98,15 +98,16 @@ export type HcAccess = z.infer<typeof hcAccessSchema>;
 
 const nameSchema = z.string().trim().max(HC_NAME_MAX);
 
-/** A name in each language; one of the two may be empty, not both. */
+/** A name in each language; any may be empty, not all. */
 export const hcNamesSchema = z
-  .object({ en: nameSchema, ar: nameSchema })
-  .refine((names) => names.en !== '' || names.ar !== '', 'must have a name in one language');
+  .object({ en: nameSchema, ar: nameSchema, fr: nameSchema.optional() })
+  .refine((names) => Object.values(names).some(Boolean), 'must have a name in one language');
 export type HcNames = z.infer<typeof hcNamesSchema>;
 
 export const hcDescriptionsSchema = z.object({
   en: z.string().trim().max(HC_CATEGORY_DESCRIPTION_MAX),
   ar: z.string().trim().max(HC_CATEGORY_DESCRIPTION_MAX),
+  fr: z.string().trim().max(HC_CATEGORY_DESCRIPTION_MAX).optional(),
 });
 export type HcDescriptions = z.infer<typeof hcDescriptionsSchema>;
 
@@ -139,8 +140,8 @@ export type HcRefusal = z.infer<typeof hcRefusalSchema>;
 export const hcCategorySchema = z.object({
   id: z.uuid(),
   slug: hcSlugSchema,
-  names: z.object({ en: z.string(), ar: z.string() }),
-  descriptions: z.object({ en: z.string(), ar: z.string() }),
+  names: z.object({ en: z.string(), ar: z.string(), fr: z.string().optional() }),
+  descriptions: z.object({ en: z.string(), ar: z.string(), fr: z.string().optional() }),
   position: z.int(),
 });
 export type HcCategory = z.infer<typeof hcCategorySchema>;
@@ -149,7 +150,7 @@ export const hcSectionSchema = z.object({
   id: z.uuid(),
   categoryId: z.uuid(),
   slug: hcSlugSchema,
-  names: z.object({ en: z.string(), ar: z.string() }),
+  names: z.object({ en: z.string(), ar: z.string(), fr: z.string().optional() }),
   position: z.int(),
 });
 export type HcSection = z.infer<typeof hcSectionSchema>;

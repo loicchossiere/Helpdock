@@ -17,7 +17,8 @@ const POLICY = contentPolicySchema.parse({});
 describe('pageLocale', () => {
   it('takes a shipped locale from the query, and the brand’s otherwise', () => {
     expect(pageLocale('ar', 'en')).toBe('ar');
-    expect(pageLocale('fr', 'ar')).toBe('ar');
+    expect(pageLocale('fr', 'ar')).toBe('fr');
+    expect(pageLocale('de', 'ar')).toBe('ar');
     expect(pageLocale(undefined, 'en')).toBe('en');
   });
 });

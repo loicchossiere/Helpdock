@@ -4,7 +4,7 @@ import { portalSettingsSchema } from './portal.js';
 import { priorityLabelsSchema } from './priority-labels.js';
 
 /** The interface and content languages Helpdock ships with (REQUIREMENTS §3). */
-export const localeSchema = z.enum(['en', 'ar']);
+export const localeSchema = z.enum(['en', 'ar', 'fr']);
 
 /** `deleting` is the 30-day grace window of DOMAIN-RULES §11. */
 export const brandStatusSchema = z.enum(['active', 'deleting', 'deleted']);

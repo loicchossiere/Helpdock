@@ -33,7 +33,7 @@ export interface ConversationTurn {
 export const AUTO_REPLY_HISTORY_TURNS = 8;
 export const AUTO_REPLY_MAX_TOKENS = 600;
 
-const LANGUAGE: Record<KnowledgeLocale, string> = { en: 'English', ar: 'Arabic' };
+const LANGUAGE: Record<KnowledgeLocale, string> = { en: 'English', ar: 'Arabic', fr: 'French' };
 
 export const autoReplyInstructions = (
   sources: readonly PromptSource[],

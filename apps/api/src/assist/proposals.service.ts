@@ -223,7 +223,7 @@ export class ProposalsService {
       readonly articleId: string | null;
       readonly rejectReason: string | null;
       readonly sectionId: string | null;
-      readonly locale: 'en' | 'ar';
+      readonly locale: 'en' | 'ar' | 'fr';
     },
   ): Promise<void> {
     const settled = await this.#proposals.decide(tx, id, {

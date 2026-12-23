@@ -440,7 +440,7 @@ const bubbleKindOf = (message: TicketMessage): BubbleKind =>
 const metaOf = (
   message: TicketMessage,
   names: ThreadNames,
-  locale: 'en' | 'ar',
+  locale: 'en' | 'ar' | 'fr',
   now: number,
   telegram?: ThreadTelegram,
   meta?: ThreadMeta,
@@ -592,7 +592,7 @@ export const describeEvent = (
   entry: TicketActivityEntry,
   names: ThreadNames,
   t: Translate,
-  locale: 'en' | 'ar',
+  locale: 'en' | 'ar' | 'fr',
   now: number,
   priorityName: (priority: TicketPriority) => string = (priority) =>
     t(`tickets:priority.${priority}`),

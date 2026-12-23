@@ -670,8 +670,9 @@ describe('HelpCenterSite hosts', () => {
 
 describe('pickLocale', () => {
   it('takes the reader’s best-ranked language the help center speaks', () => {
-    expect(pickLocale('fr-FR,ar;q=0.8,en;q=0.9', 'ar')).toBe('en');
-    expect(pickLocale('fr', 'ar')).toBe('ar');
+    expect(pickLocale('de-DE,ar;q=0.8,en;q=0.9', 'ar')).toBe('en');
+    expect(pickLocale('fr-FR,en;q=0.9', 'en')).toBe('fr');
+    expect(pickLocale('de', 'ar')).toBe('ar');
     expect(pickLocale(undefined, 'en')).toBe('en');
     expect(pickLocale('ar;q=0', 'en')).toBe('en');
   });

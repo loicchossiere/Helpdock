@@ -45,6 +45,12 @@ const SAMPLE: Readonly<Record<Locale, Readonly<Record<string, string>>>> = {
     '{{department.name}}': 'الفوترة',
     '{{brand.name}}': 'Helpdock',
   },
+  fr: {
+    '{{ticket.number}}': 'HD-1043',
+    '{{contact.first_name}}': 'Camille',
+    '{{department.name}}': 'Facturation',
+    '{{brand.name}}': 'Helpdock',
+  },
 };
 
 export const fillSample = (text: string, locale: Locale): string =>

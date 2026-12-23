@@ -63,12 +63,28 @@ export const SAMPLE_AI_ANSWER: Record<
       feedback: null,
     },
   },
+  fr: {
+    body: 'Les remboursements par carte apparaissent 3 à 5 jours ouvrés après leur émission [1].',
+    ai: {
+      kind: 'answer',
+      citations: [
+        {
+          marker: 1,
+          title: 'Délais de remboursement',
+          url: 'https://help.example.com/fr/articles/refund-timelines',
+          article_id: 'refund-timelines',
+        },
+      ],
+      feedback: null,
+    },
+  },
 };
 
 /** Board 3: the brand's handoff text, in the same bubble. */
 export const SAMPLE_AI_HANDOFF: Record<WidgetLocale, string> = {
   en: "I'm not sure about this one, so I'm passing you to the team rather than guess. Someone will reply here shortly.",
   ar: 'لست متأكداً من الإجابة، لذلك سأحوّلك إلى الفريق بدلاً من التخمين. سيرد عليك أحدهم هنا قريباً.',
+  fr: 'Je ne suis pas certain de la réponse. Plutôt que de deviner, je transmets votre question à l’équipe : quelqu’un vous répondra ici rapidement.',
 };
 
 export const LINA: AgentSummary = {
@@ -193,6 +209,28 @@ const ARTICLES: Record<WidgetLocale, ArticleDetail[]> = {
       body_html: '<p>استخدم رقم إيصال الهدية بدلاً من رقم الطلب.</p>',
     },
   ],
+  fr: [
+    {
+      id: 'refund-timelines',
+      title: 'Délais de remboursement',
+      excerpt: 'Les remboursements par carte arrivent sous 3 à 5 jours ouvrés…',
+      section: 'Retours et remboursements',
+      url: 'https://help.example.com/fr/articles/refund-timelines',
+      updated_at: '2026-09-12T10:00:00Z',
+      reading_minutes: 2,
+      body_html: '<p>Nous émettons le remboursement dès que le retour arrive à notre entrepôt.</p>',
+    },
+    {
+      id: 'start-return',
+      title: 'Comment faire un retour',
+      excerpt: 'Ouvrez votre commande, choisissez les articles et imprimez l’étiquette…',
+      section: 'Retours et remboursements',
+      url: 'https://help.example.com/fr/articles/start-return',
+      updated_at: '2026-09-02T10:00:00Z',
+      reading_minutes: 3,
+      body_html: '<p>Ouvrez votre commande, choisissez les articles et imprimez l’étiquette.</p>',
+    },
+  ],
 };
 
 /** The popular list is the first three; the fourth is found only by searching (M5-10). */
@@ -201,9 +239,14 @@ const POPULAR = 3;
 const GREETING: Record<WidgetLocale, string> = {
   en: 'Hi, welcome to Helpdock support. Ask us about orders, returns or your account and someone from the team will answer here.',
   ar: 'مرحباً بك في دعم Helpdock. اسألنا عن الطلبات أو الإرجاع أو حسابك وسيجيبك أحد أعضاء الفريق هنا.',
+  fr: 'Bonjour, bienvenue au support Helpdock. Posez-nous vos questions sur vos commandes, vos retours ou votre compte.',
 };
 
-const ORDER_FIELD: Record<WidgetLocale, string> = { en: 'Order number', ar: 'رقم الطلب' };
+const ORDER_FIELD: Record<WidgetLocale, string> = {
+  en: 'Order number',
+  ar: 'رقم الطلب',
+  fr: 'Numéro de commande',
+};
 
 export interface SampleOptions {
   readonly mode?: WidgetMode;

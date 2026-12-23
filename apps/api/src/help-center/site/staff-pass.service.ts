@@ -49,7 +49,7 @@ export class HelpCenterStaffPassService {
   async #pathFor(
     tx: DbTransaction,
     request: HcStaffPassRequest,
-    defaultLocale: 'en' | 'ar',
+    defaultLocale: 'en' | 'ar' | 'fr',
   ): Promise<string> {
     if (request.preview !== undefined) {
       const slug = await readArticleSlug(tx, request.preview.articleId);

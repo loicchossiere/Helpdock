@@ -30,7 +30,7 @@ import { a11yWorld } from './portal-fixtures.ts';
 test.use({ reducedMotion: 'reduce', baseURL: HELP_CENTER_PORTAL_URL });
 test.describe.configure({ mode: 'serial' });
 
-type Locale = 'en' | 'ar';
+type Locale = 'en' | 'ar' | 'fr';
 type Cookies = Awaited<ReturnType<BrowserContext['cookies']>>;
 
 let session: Cookies = [];

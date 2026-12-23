@@ -18,7 +18,7 @@ import { HELP_CENTER_URL } from './fixtures.ts';
 
 const BRAND = '0192c3f0-1a2b-7c3d-8e4f-0000000000b1';
 
-const test = base.extend<{ pageLocale: 'en' | 'ar' }>({
+const test = base.extend<{ pageLocale: 'en' | 'ar' | 'fr' }>({
   pageLocale: ['en', { option: true }],
 });
 

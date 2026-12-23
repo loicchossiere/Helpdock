@@ -81,7 +81,7 @@ export interface DeliveryFacts {
   readonly userId: string;
   readonly userName: string;
   readonly userEmail: string;
-  readonly userLocale: 'en' | 'ar';
+  readonly userLocale: 'en' | 'ar' | 'fr';
   readonly userDeactivated: boolean;
   readonly ticketId: string;
   readonly messageId: string | null;
@@ -714,7 +714,7 @@ export class NotificationsRepository {
   async activeAccount(
     tx: DbTransaction,
     userId: string,
-  ): Promise<{ email: string; locale: 'en' | 'ar' } | undefined> {
+  ): Promise<{ email: string; locale: 'en' | 'ar' | 'fr' } | undefined> {
     const [row] = await tx
       .select({ email: users.email, locale: users.locale })
       .from(users)
@@ -727,7 +727,7 @@ export class NotificationsRepository {
   async account(
     tx: DbTransaction,
     userId: string,
-  ): Promise<{ email: string; locale: 'en' | 'ar'; timeZone: string | null } | undefined> {
+  ): Promise<{ email: string; locale: 'en' | 'ar' | 'fr'; timeZone: string | null } | undefined> {
     const [row] = await tx
       .select({ email: users.email, locale: users.locale, timeZone: users.timeZone })
       .from(users)

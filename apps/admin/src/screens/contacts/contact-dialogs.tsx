@@ -39,7 +39,7 @@ const TYPEABLE_KINDS: readonly ContactIdentityKind[] = contactIdentityKindSchema
 export interface ContactFormValue {
   readonly name: string;
   readonly accountId: string | null;
-  readonly locale: 'en' | 'ar' | null;
+  readonly locale: 'en' | 'ar' | 'fr' | null;
   readonly timezone: string | null;
   readonly externalId: string | null;
   /** Only the create form collects one; editing manages identifiers separately. */
@@ -66,7 +66,7 @@ export function ContactDialog({
   const fieldId = useId();
   const [name, setName] = useState(contact?.name ?? '');
   const [accountId, setAccountId] = useState(contact?.account?.id ?? '');
-  const [locale, setLocale] = useState<'' | 'en' | 'ar'>(contact?.locale ?? '');
+  const [locale, setLocale] = useState<'' | 'en' | 'ar' | 'fr'>(contact?.locale ?? '');
   const [timezone, setTimezone] = useState(contact?.timezone ?? '');
   const [externalId, setExternalId] = useState(contact?.externalId ?? '');
   const [kind, setKind] = useState<ContactIdentityKind>('email');
@@ -141,7 +141,7 @@ export function ContactDialog({
             value={locale}
             size="small"
             onChange={(event) => {
-              setLocale(event.target.value as '' | 'en' | 'ar');
+              setLocale(event.target.value as '' | 'en' | 'ar' | 'fr');
             }}
           >
             <MenuItem value="">{t('common:placeholder.empty')}</MenuItem>

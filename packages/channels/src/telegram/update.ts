@@ -118,7 +118,7 @@ export type TelegramEvent =
       readonly updateId: number;
       readonly sender: TelegramSender;
       readonly callbackQueryId: string;
-      readonly locale: 'en' | 'ar';
+      readonly locale: 'en' | 'ar' | 'fr';
       /** The language prompt the button is under. */
       readonly messageId: string;
     }
@@ -286,7 +286,7 @@ export const classifyUpdate = (raw: unknown): TelegramEvent => {
         sender,
       };
     }
-    const match = /^lang:(en|ar)$/.exec(query.data ?? '');
+    const match = /^lang:(en|ar|fr)$/.exec(query.data ?? '');
     if (match === null) {
       return { kind: 'ignored', updateId, reason: 'unknown-callback' };
     }
@@ -295,7 +295,7 @@ export const classifyUpdate = (raw: unknown): TelegramEvent => {
       kind: 'language',
       updateId,
       callbackQueryId: query.id,
-      locale: match[1] === 'ar' ? 'ar' : 'en',
+      locale: match[1] as 'en' | 'ar' | 'fr',
       messageId: String(under.message_id),
       sender,
     };

@@ -37,7 +37,7 @@ export function WidgetPreview({
   const headingId = useId();
   const { locale: adminLocale } = usePreferences();
   // It opens in the admin's own language; the toggle shows the other one.
-  const [locale, setLocale] = useState<'en' | 'ar'>(adminLocale);
+  const [locale, setLocale] = useState<'en' | 'ar' | 'fr'>(adminLocale);
   // Light or Dark in the form drives the preview; Auto leaves the choice to the toggle.
   const [autoMode, setMode] = useState<'light' | 'dark'>('light');
   const fixedScheme = appearance.colorScheme === 'auto' ? null : appearance.colorScheme;
@@ -51,9 +51,9 @@ export function WidgetPreview({
     checkAccent(appearance.accent).kind === 'invalid' ? '#0F766E' : appearance.accent.trim();
   const accent = resolveBrandTheme({ accent: accentHex, mode: 'auto' }).accent[mode];
   const greeting =
-    locale === 'ar' && appearance.greetingAr.trim() !== ''
-      ? appearance.greetingAr
-      : appearance.greetingEn;
+    (locale === 'ar' && appearance.greetingAr.trim()) ||
+    (locale === 'fr' && appearance.greetingFr?.trim()) ||
+    appearance.greetingEn;
   const chatLike = appearance.mode === 'chat' || appearance.mode === 'chat_articles';
   const fields = chatLike && conversation.prechatEnabled ? conversation.prechatFields : [];
   const labelOf = (key: string): string => {
@@ -93,7 +93,7 @@ export function WidgetPreview({
           exclusive
           value={locale}
           aria-label={t('channels:widget.preview.language')}
-          onChange={(_event, value: 'en' | 'ar' | null) => {
+          onChange={(_event, value: 'en' | 'ar' | 'fr' | null) => {
             if (value !== null) {
               setLocale(value);
             }

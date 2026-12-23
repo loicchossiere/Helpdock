@@ -134,7 +134,7 @@ portalStore.known.set(PORTAL_MONA, {
   visibility: 'all',
   role: 'member',
 });
-for (const locale of ['en', 'ar'] as const) {
+for (const locale of ['en', 'ar', 'fr'] as const) {
   portalStore.known.set(portalMonaFor(locale), {
     contactId: 'contact-mona',
     companyName: PORTAL_COMPANY,
@@ -157,7 +157,7 @@ portalStore.known.set(PORTAL_MANAGER, {
   visibility: 'managers',
   role: 'manager',
 });
-for (const locale of ['en', 'ar'] as const) {
+for (const locale of ['en', 'ar', 'fr'] as const) {
   portalStore.known.set(leadFor(locale), {
     contactId: `contact-lead-${locale}`,
     companyName: PORTAL_COMPANY,
@@ -173,7 +173,7 @@ for (const locale of ['en', 'ar'] as const) {
     role: 'member',
   });
 }
-for (const locale of ['en', 'ar'] as const) {
+for (const locale of ['en', 'ar', 'fr'] as const) {
   const world = a11yWorld(locale);
   portalStore.known.set(world.email, {
     contactId: world.contactId,

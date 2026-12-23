@@ -420,7 +420,7 @@ export class RulesRepository {
     return row;
   }
 
-  async brandLocale(tx: DbTransaction, brandId: string): Promise<'en' | 'ar'> {
+  async brandLocale(tx: DbTransaction, brandId: string): Promise<'en' | 'ar' | 'fr'> {
     const [row] = await tx
       .select({ locale: brands.defaultLocale })
       .from(brands)
@@ -429,7 +429,7 @@ export class RulesRepository {
     return row?.locale ?? 'en';
   }
 
-  async contactLocale(tx: DbTransaction, contactId: string): Promise<'en' | 'ar' | null> {
+  async contactLocale(tx: DbTransaction, contactId: string): Promise<'en' | 'ar' | 'fr' | null> {
     const [row] = await tx
       .select({ locale: contacts.locale })
       .from(contacts)

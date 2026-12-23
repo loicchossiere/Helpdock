@@ -224,7 +224,7 @@ describe('the page’s language', () => {
   });
 
   it('falls back to the brand’s own language for a lang it does not ship', async () => {
-    renderPage(MOCK_CSAT_TOKENS.open, { search: '?lang=fr' });
+    renderPage(MOCK_CSAT_TOKENS.open, { search: '?lang=de' });
 
     expect(
       await screen.findByRole('heading', { name: 'How was our help with your request?' }),

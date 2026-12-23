@@ -1,5 +1,5 @@
 import type { Locale } from '@helpdock/i18n';
-import { SUPPORTED_LNGS } from '@helpdock/i18n';
+import { ADMIN_LNGS } from '@helpdock/i18n';
 import type { SetupAdminRequest } from '@helpdock/schemas';
 import { PASSWORD_MIN_LENGTH } from '@helpdock/schemas';
 import { Button, OutlinedInput, Select } from '@mui/material';
@@ -221,7 +221,7 @@ export function AccountStep({
           }}
           fullWidth
         >
-          {SUPPORTED_LNGS.map((candidate) => (
+          {ADMIN_LNGS.map((candidate) => (
             <option key={candidate} value={candidate} lang={candidate}>
               {t(`common:language.${candidate}`)}
             </option>

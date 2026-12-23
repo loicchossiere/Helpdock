@@ -38,9 +38,11 @@ export const widgetThemeOf = (appearance: WidgetAppearance, assetOrigin: string)
   };
 };
 
-/** The greeting in `locale`: the Arabic falls back to the English, and empty is none. */
+/** The greeting in `locale`: the others fall back to the English, and empty is none. */
 export const greetingIn = (appearance: WidgetAppearance, locale: WidgetLocale): string | null => {
   const greeting =
-    locale === 'ar' && appearance.greetingAr !== '' ? appearance.greetingAr : appearance.greetingEn;
+    (locale === 'ar' && appearance.greetingAr) ||
+    (locale === 'fr' && appearance.greetingFr) ||
+    appearance.greetingEn;
   return greeting === '' ? null : greeting;
 };

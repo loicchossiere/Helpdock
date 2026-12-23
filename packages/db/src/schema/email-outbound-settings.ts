@@ -32,7 +32,10 @@ export interface StoredAutoReplyTemplate {
  * editor follows the shipped wording as it improves.
  */
 export type StoredAutoReplyTemplates = Partial<
-  Record<'acknowledgment' | 'outOfHours', Partial<Record<'en' | 'ar', StoredAutoReplyTemplate>>>
+  Record<
+    'acknowledgment' | 'outOfHours',
+    Partial<Record<'en' | 'ar' | 'fr', StoredAutoReplyTemplate>>
+  >
 >;
 
 /**

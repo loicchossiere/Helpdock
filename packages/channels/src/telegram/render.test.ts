@@ -62,11 +62,12 @@ describe('locations', () => {
   });
 });
 
-it('offers both languages, each in its own words', () => {
+it('offers every language, each in its own words', () => {
   expect(languageKeyboard().inline_keyboard).toEqual([
     [
       { text: 'English', callback_data: 'lang:en' },
       { text: 'العربية', callback_data: 'lang:ar' },
+      { text: 'Français', callback_data: 'lang:fr' },
     ],
   ]);
 });

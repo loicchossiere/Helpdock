@@ -1,5 +1,5 @@
 import type { Locale } from '@helpdock/i18n';
-import { SUPPORTED_LNGS } from '@helpdock/i18n';
+import { ADMIN_LNGS } from '@helpdock/i18n';
 import { type OauthProvider, oauthProviderSchema, PASSWORD_MIN_LENGTH } from '@helpdock/schemas';
 import { Box, Button, Divider, Link, MenuItem, TextField, Typography } from '@mui/material';
 import { useMutation, useQuery } from '@tanstack/react-query';
@@ -318,7 +318,7 @@ export function AcceptInvite(): ReactNode {
                 setChosenLocale(event.target.value as Locale);
               }}
             >
-              {SUPPORTED_LNGS.map((option) => (
+              {ADMIN_LNGS.map((option) => (
                 <MenuItem key={option} value={option} lang={option}>
                   {t(`common:language.${option}`)}
                 </MenuItem>

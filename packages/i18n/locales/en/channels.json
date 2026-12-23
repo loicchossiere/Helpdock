@@ -290,6 +290,7 @@
     "hoursNote": "Uses Inbox › Business hours. With none set, every hour counts as open and this is never sent.",
     "templateEn": "English template",
     "templateAr": "القالب العربي",
+    "templateFr": "French template",
     "editTemplate": "Edit the {{kind}} template in {{language}}",
     "loopHeading": "Loop protection",
     "loopBody": "Auto-replies carry Auto-Submitted: auto-replied and are never sent to mail marked Auto-Submitted or Precedence: bulk / list, or to noreply@ and mailer-daemon@ senders.",
@@ -308,7 +309,8 @@
     },
     "languages": {
       "en": "English",
-      "ar": "Arabic"
+      "ar": "Arabic",
+      "fr": "French"
     },
     "subject": "Subject",
     "body": "Body",
@@ -405,6 +407,7 @@
       "launcherHint": "With text, it reads “Chat with us” in the visitor's language.",
       "greetingEn": "Greeting · English",
       "greetingAr": "Greeting · العربية",
+      "greetingFr": "Greeting · Français",
       "greetingHint": "The greeting is the first message a visitor sees. An empty Arabic greeting falls back to the English one.",
       "saved": "Appearance saved"
     },
@@ -643,6 +646,7 @@
     "thankYou": {
       "en": "Thank-you message · English",
       "ar": "Thank-you message · العربية",
+      "fr": "Thank-you message · Français",
       "hint": "{{placeholder}} becomes the reference, like {{sample}}. The page is shown in the customer's language.",
       "empty": "Write a thank-you message."
     },

@@ -31,7 +31,7 @@ export interface AssistTicket {
   readonly closed: boolean;
   readonly closedAt: Date | null;
   /** The contact's language, else the brand's. */
-  readonly locale: 'en' | 'ar';
+  readonly locale: 'en' | 'ar' | 'fr';
 }
 
 export interface AssistMessage {

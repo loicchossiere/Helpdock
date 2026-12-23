@@ -318,7 +318,7 @@ export class ContactsRepository {
     changes: {
       readonly name?: string;
       readonly accountId?: string | null;
-      readonly locale?: 'en' | 'ar' | null;
+      readonly locale?: 'en' | 'ar' | 'fr' | null;
       readonly timezone?: string | null;
       readonly externalId?: string | null;
     },

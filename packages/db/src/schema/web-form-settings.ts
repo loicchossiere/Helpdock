@@ -17,7 +17,7 @@ export interface StoredWebFormField {
 }
 
 /** The thank-you message per language. A missing entry is the catalog's default. */
-export type StoredWebFormThankYou = Partial<Record<'en' | 'ar', string>>;
+export type StoredWebFormThankYou = Partial<Record<'en' | 'ar' | 'fr', string>>;
 
 /**
  * A brand's hosted web form (M4-09, REQUIREMENTS §4.4): whether it is on,

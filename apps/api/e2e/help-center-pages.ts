@@ -12,12 +12,12 @@ import { test as base, expect, type Page } from '@playwright/test';
 export const BRAND = '0192c3f0-1a2b-7c3d-8e4f-0000000000b1';
 
 /** The `en` or `ar` project the spec runs in (`playwright.config.ts`). */
-export const test = base.extend<{ pageLocale: 'en' | 'ar' }>({
+export const test = base.extend<{ pageLocale: 'en' | 'ar' | 'fr' }>({
   pageLocale: ['en', { option: true }],
 });
 
 /** The `hcSite` catalog the pages are rendered from, so a spec asserts the reader's words, not ids. */
-export const strings = (locale: 'en' | 'ar') => {
+export const strings = (locale: 'en' | 'ar' | 'fr') => {
   const t = createI18n({ lng: locale }).getFixedT(locale, 'hcSite');
   return (key: string, options?: Record<string, unknown>): string =>
     (t as unknown as (key: string, options?: Record<string, unknown>) => string)(key, options);
@@ -271,7 +271,11 @@ export async function emailedLink(page: Page, email: string): Promise<string> {
 }
 
 /** Fills the portal's sign-in form and sends it. */
-export async function requestLink(page: Page, locale: 'en' | 'ar', email: string): Promise<void> {
+export async function requestLink(
+  page: Page,
+  locale: 'en' | 'ar' | 'fr',
+  email: string,
+): Promise<void> {
   const t = strings(locale);
   await page.goto(path(`/sign-in?lang=${locale}`));
   await page.getByLabel(t('portal.signIn.email')).fill(email);
@@ -282,7 +286,11 @@ export async function requestLink(page: Page, locale: 'en' | 'ar', email: string
  * Asks for a link, follows it and presses Continue: the real flow, ending on
  * the list. Answers the link it used, which is spent from then on.
  */
-export async function signIn(page: Page, locale: 'en' | 'ar', email: string): Promise<string> {
+export async function signIn(
+  page: Page,
+  locale: 'en' | 'ar' | 'fr',
+  email: string,
+): Promise<string> {
   const t = strings(locale);
   await requestLink(page, locale, email);
   await expect(page.getByRole('heading', { level: 1, name: t('portal.sent.title') })).toBeVisible();

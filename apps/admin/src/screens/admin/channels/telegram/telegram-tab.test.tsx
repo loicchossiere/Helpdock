@@ -248,7 +248,7 @@ describe('a Telegram bot’s page', () => {
   });
 
   describe('the language prompt (M6-04)', () => {
-    const CATALOG_PROMPT = 'Choose your language · اختر لغتك';
+    const CATALOG_PROMPT = 'Choose your language · اختر لغتك · Choisissez votre langue';
     const OWN_PROMPT = 'Acme: pick a language · اختر لغتك';
 
     const openSupportBot = async () => {

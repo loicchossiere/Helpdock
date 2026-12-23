@@ -20,7 +20,7 @@ import { defaultAutoReplyTemplate } from './email-copy.js';
 
 export const DEFAULT_HOURLY_CAP = 3;
 
-const LOCALES: readonly Locale[] = ['en', 'ar'];
+const LOCALES: readonly Locale[] = ['en', 'ar', 'fr'];
 
 type Row = EmailOutboundSettings | undefined;
 
@@ -29,6 +29,7 @@ export const templatesFor = (row: Row, kind: AutoReplyKind): AutoReplyTemplates 
   return {
     en: stored?.en ?? defaultAutoReplyTemplate(kind, 'en'),
     ar: stored?.ar ?? defaultAutoReplyTemplate(kind, 'ar'),
+    fr: stored?.fr ?? defaultAutoReplyTemplate(kind, 'fr'),
   };
 };
 
@@ -54,6 +55,9 @@ export const storedTemplatesFrom = (autoReplies: AutoReplies): StoredAutoReplyTe
     for (const locale of LOCALES) {
       const template = autoReplies[kind].templates[locale];
       const fallback = defaultAutoReplyTemplate(kind, locale);
+      if (template === undefined) {
+        continue;
+      }
       if (template.subject !== fallback.subject || template.body !== fallback.body) {
         stored[kind] = { ...stored[kind], [locale]: template };
       }

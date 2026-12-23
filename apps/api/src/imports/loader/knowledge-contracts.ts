@@ -36,7 +36,9 @@ export type SectionLoad = z.infer<typeof sectionLoadSchema>;
 export type ArticleLoad = z.infer<typeof articleLoadSchema>;
 
 export function importedNames(names: { en?: string | undefined; ar?: string | undefined }) {
-  return hcNamesSchema.parse({ en: names.en ?? '', ar: names.ar ?? '' });
+  // Importers read English and Arabic only.
+  const { en, ar } = hcNamesSchema.parse({ en: names.en ?? '', ar: names.ar ?? '' });
+  return { en, ar };
 }
 
 export function importedBreadcrumbNames(
@@ -51,7 +53,7 @@ export function importedBreadcrumbNames(
 export function importedDescriptions(
   descriptions: { en?: string | undefined; ar?: string | undefined } | undefined,
 ) {
-  return hcDescriptionsSchema.parse({
+  const { en, ar } = hcDescriptionsSchema.parse({
     en: (descriptions?.en ?? '')
       .slice(0, HC_CATEGORY_DESCRIPTION_MAX)
       .replace(/[\uD800-\uDBFF]$/, ''),
@@ -59,6 +61,7 @@ export function importedDescriptions(
       .slice(0, HC_CATEGORY_DESCRIPTION_MAX)
       .replace(/[\uD800-\uDBFF]$/, ''),
   });
+  return { en, ar };
 }
 
 export function sourceDescriptions(

@@ -28,7 +28,7 @@ import { sortByUse } from './saved-reply-order.js';
  */
 
 type Filter = 'all' | MacroKind;
-type Locale = 'en' | 'ar';
+type Locale = 'en' | 'ar' | 'fr';
 
 export interface MacroPickerProps {
   readonly brandId: string;
@@ -235,10 +235,12 @@ export function MacroPicker({
             <>
               <Box sx={{ display: 'flex', gap: 2, alignItems: 'baseline', flexWrap: 'wrap' }}>
                 <Typography variant="body2" sx={{ fontWeight: 600 }}>
-                  {t(`macros:picker.variant.${rendered.data?.locale ?? locale}`)}
+                  {t(
+                    `macros:picker.variant.${(rendered.data?.locale ?? locale) === 'ar' ? 'ar' : 'en'}`,
+                  )}
                 </Typography>
                 <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-                  {rendered.data?.fellBack === true
+                  {rendered.data?.fellBack === true && locale === 'ar'
                     ? t('macros:picker.fellBack')
                     : contactName === null
                       ? null

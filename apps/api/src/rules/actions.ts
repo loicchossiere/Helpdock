@@ -599,7 +599,7 @@ const contactLocale = async (
   deps: RuleActionDeps,
   context: RuleActionContext,
   state: RunState,
-): Promise<'en' | 'ar' | null> =>
+): Promise<'en' | 'ar' | 'fr' | null> =>
   state.ticket.contactId === null
     ? null
     : deps.rules.contactLocale(context.tx, state.ticket.contactId);

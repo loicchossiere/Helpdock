@@ -223,7 +223,7 @@ const isClientError = (status: number | undefined): boolean =>
  */
 export function missingFieldsSentence(
   reason: BlockReason,
-  locale: 'en' | 'ar',
+  locale: 'en' | 'ar' | 'fr',
   t: (key: string, options?: Record<string, unknown>) => string,
 ): string | null {
   if (reason.kind !== 'refused' || reason.missing === undefined || reason.missing.length === 0) {

@@ -278,6 +278,7 @@ export const aiAssistantModesSchema = z.object({
     .object({
       en: z.string().max(AI_HANDOFF_MAX_LENGTH).default(''),
       ar: z.string().max(AI_HANDOFF_MAX_LENGTH).default(''),
+      fr: z.string().max(AI_HANDOFF_MAX_LENGTH).optional(),
     })
     .default({ en: '', ar: '' }),
 });
@@ -342,6 +343,7 @@ export const brandAiModesUpdateSchema = z.strictObject({
   handoffMessage: z.strictObject({
     en: z.string().trim().max(AI_HANDOFF_MAX_LENGTH),
     ar: z.string().trim().max(AI_HANDOFF_MAX_LENGTH),
+    fr: z.string().trim().max(AI_HANDOFF_MAX_LENGTH).optional(),
   }),
   aiCountsAsFirstResponse: z.boolean(),
 });

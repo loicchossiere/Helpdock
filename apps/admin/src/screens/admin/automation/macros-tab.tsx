@@ -388,7 +388,14 @@ export function MacrosTab(): ReactNode {
                       <TableCell>
                         {row.scope === 'personal' ? '—' : departmentName(row.departmentId)}
                       </TableCell>
-                      <TableCell>{lastUsedLabel(row.lastUsedAt, locale, Date.now(), t)}</TableCell>
+                      <TableCell>
+                        {lastUsedLabel(
+                          row.lastUsedAt,
+                          locale === 'ar' ? 'ar' : 'en',
+                          Date.now(),
+                          t,
+                        )}
+                      </TableCell>
                     </TableRow>
                   );
                 })}

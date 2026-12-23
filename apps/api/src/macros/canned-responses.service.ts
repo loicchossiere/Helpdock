@@ -79,8 +79,9 @@ export class CannedResponsesService {
 
     const wanted = options.locale ?? ticket.locale;
     const bodies = bodiesOf(row);
-    const fellBack = wanted !== 'en' && bodies[wanted].trim() === '';
-    const locale: MacroLocale = fellBack ? 'en' : wanted;
+    // Bodies are written in English and Arabic only; a French contact gets the first.
+    const fellBack = wanted === 'fr' || (wanted === 'ar' && bodies.ar.trim() === '');
+    const locale = fellBack ? 'en' : wanted;
     const agent =
       options.agent === undefined
         ? ticket.assignee

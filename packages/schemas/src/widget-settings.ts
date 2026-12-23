@@ -81,6 +81,7 @@ export const widgetAppearanceSchema = z.object({
   greetingEn: z.string().trim().max(WIDGET_GREETING_MAX),
   /** Empty falls back to the English greeting. */
   greetingAr: z.string().trim().max(WIDGET_GREETING_MAX),
+  greetingFr: z.string().trim().max(WIDGET_GREETING_MAX).optional(),
 });
 export type WidgetAppearance = z.infer<typeof widgetAppearanceSchema>;
 

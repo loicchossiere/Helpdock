@@ -68,7 +68,7 @@ const COLOR = {
 } as const;
 
 /** Month names in the reader's language, digits Latin in both (DESIGN §7). */
-const DATE_LOCALE: Record<Locale, string> = { en: 'en-GB', ar: 'ar-u-nu-latn' };
+const DATE_LOCALE: Record<Locale, string> = { en: 'en-GB', ar: 'ar-u-nu-latn', fr: 'fr-FR' };
 
 /** `21 Oct 2026, 09:14 (Asia/Riyadh)`. */
 const formatWhen = (iso: string, locale: Locale, timeZone: string): string =>

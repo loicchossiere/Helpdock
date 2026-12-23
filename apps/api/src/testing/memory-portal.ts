@@ -387,7 +387,7 @@ export class MemoryPortalStore implements PortalStore, PortalWrites {
   ticket(
     session: LiveSession,
     reference: TicketReference,
-    _locale: 'en' | 'ar' = 'en',
+    _locale: 'en' | 'ar' | 'fr' = 'en',
   ): Promise<TicketLookup> {
     const wanted = `${reference.prefix}-${String(reference.number)}`;
     const ticket = this.#visible(session, 'company').find((entry) => entry.reference === wanted);
@@ -536,7 +536,7 @@ export class MemoryPortalStore implements PortalStore, PortalWrites {
 
   newTicketForm(
     session: LiveSession,
-    _locale: 'en' | 'ar',
+    _locale: 'en' | 'ar' | 'fr',
     about: TicketReference | null,
   ): Promise<NewTicketForm | null> {
     if (this.departments.length === 0) {
@@ -570,7 +570,7 @@ export class MemoryPortalStore implements PortalStore, PortalWrites {
 
   createTicket(
     session: LiveSession,
-    _locale: 'en' | 'ar',
+    _locale: 'en' | 'ar' | 'fr',
     input: Parameters<PortalWrites['createTicket']>[2],
   ): ReturnType<PortalWrites['createTicket']> {
     if (this.departments.length === 0) {

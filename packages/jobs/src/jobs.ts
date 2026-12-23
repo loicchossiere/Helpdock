@@ -872,7 +872,7 @@ export const portalSignInEmailPayloadSchema = z.object({
   /** The `portal.sign_in_requested` outbox row. The job id and the receipt are built from it. */
   sourceOutboxId: z.uuid(),
   /** The page's language, which is the email's (M21-02). */
-  locale: z.enum(['en', 'ar']),
+  locale: z.enum(['en', 'ar', 'fr']),
   /**
    * `{ to, url }` sealed with AES-256-GCM under `APP_MASTER_KEY`. The link is a
    * working credential and the address is the customer's, so neither the outbox
@@ -1263,7 +1263,7 @@ export const telegramSendPayloadSchema = z.discriminatedUnion('kind', [
     botId: z.uuid(),
     chatId: z.string().min(1).max(32),
     notice: telegramNoticeKindSchema,
-    locale: z.enum(['en', 'ar']),
+    locale: z.enum(['en', 'ar', 'fr']),
     /** The button press a `language_set` or `csat_*` notice answers, so the spinner on it stops. */
     callbackQueryId: z.string().min(1).max(128).optional(),
     /** The language prompt a `language_set` press was under, whose buttons the notice takes away. */

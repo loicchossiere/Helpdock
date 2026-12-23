@@ -46,14 +46,17 @@ const answerSchema = z.object({
   language: z.string().nullish(),
 });
 
-/** `arabic`, `Arabic`, `ar` → `ar`; `english`, `en` → `en`; anything else null. */
-export const localeOfLanguage = (language: string | null): 'en' | 'ar' | null => {
+/** `arabic`, `Arabic`, `ar` → `ar`; `english`, `en` → `en`; `french`, `fr` → `fr`; anything else null. */
+export const localeOfLanguage = (language: string | null): 'en' | 'ar' | 'fr' | null => {
   const normalized = language?.trim().toLowerCase() ?? '';
   if (normalized === 'ar' || normalized === 'arabic') {
     return 'ar';
   }
   if (normalized === 'en' || normalized === 'english') {
     return 'en';
+  }
+  if (normalized === 'fr' || normalized === 'french') {
+    return 'fr';
   }
   return null;
 };

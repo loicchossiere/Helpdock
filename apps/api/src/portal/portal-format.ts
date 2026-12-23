@@ -23,7 +23,9 @@ export const formatMessageTime = (date: Date, locale: HcLocale, timeZone: string
     new Intl.DateTimeFormat(tag, { ...options, timeZone: zone }).format(date);
   const day = part('en-US', { day: 'numeric' });
   const month =
-    locale === 'ar' ? part('ar-u-nu-latn', { month: 'long' }) : part('en-US', { month: 'short' });
+    locale === 'ar'
+      ? part('ar-u-nu-latn', { month: 'long' })
+      : part(locale === 'fr' ? 'fr-FR' : 'en-US', { month: 'short' });
   const time = part('en-US', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
   return `${day} ${month}${locale === 'ar' ? '،' : ','} ${time}`;
 };
@@ -38,7 +40,7 @@ const DAY = 24 * HOUR;
  */
 export const formatAgo = (date: Date, now: Date, locale: HcLocale, timeZone: string): string => {
   const elapsed = Math.max(0, now.getTime() - date.getTime());
-  const rtf = new Intl.RelativeTimeFormat(locale === 'ar' ? 'ar-u-nu-latn' : 'en', {
+  const rtf = new Intl.RelativeTimeFormat(locale === 'ar' ? 'ar-u-nu-latn' : locale, {
     numeric: 'auto',
   });
   if (elapsed < MINUTE) {

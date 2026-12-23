@@ -61,7 +61,9 @@ const dayMonthYear = (date: Date, locale: HcLocale, timeZone: string): string =>
     new Intl.DateTimeFormat(tag, { ...options, timeZone }).format(date);
   const day = part('en-US', { day: 'numeric' });
   const month =
-    locale === 'ar' ? part('ar-u-nu-latn', { month: 'long' }) : part('en-US', { month: 'short' });
+    locale === 'ar'
+      ? part('ar-u-nu-latn', { month: 'long' })
+      : part(locale === 'fr' ? 'fr-FR' : 'en-US', { month: 'short' });
   const year = part('en-US', { year: 'numeric' });
   return `${day} ${month} ${year}`;
 };

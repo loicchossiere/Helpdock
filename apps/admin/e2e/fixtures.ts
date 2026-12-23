@@ -1,4 +1,4 @@
-import type { Locale } from '@helpdock/i18n';
+import type { AdminLocale as Locale } from '@helpdock/i18n';
 import { test as base, expect } from '@playwright/test';
 import { LOCALE_STORAGE_KEY } from '../src/app/preferences.js';
 

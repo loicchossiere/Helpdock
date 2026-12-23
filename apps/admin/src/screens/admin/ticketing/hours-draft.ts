@@ -183,7 +183,11 @@ export const timeZoneOptions = (): readonly string[] => [
  * A holiday's dates as the table prints them: `22 Feb 2027`, and `9–11 Mar
  * 2027` for a stretch inside one month. Latin digits in both locales (DESIGN §7).
  */
-export const holidayDates = (startsOn: string, endsOn: string, locale: 'en' | 'ar'): string => {
+export const holidayDates = (
+  startsOn: string,
+  endsOn: string,
+  locale: 'en' | 'ar' | 'fr',
+): string => {
   const format = (iso: string, options: Intl.DateTimeFormatOptions): string =>
     new Intl.DateTimeFormat(locale === 'ar' ? 'ar-u-nu-latn' : 'en-GB', {
       ...options,

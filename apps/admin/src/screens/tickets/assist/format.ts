@@ -11,7 +11,7 @@ const ARABIC_LETTER = /[؀-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-﻿]/u;
 const LETTER = /\p{L}/u;
 
 /** `ar` when at least 30 % of the letters are Arabic, as the api decides it. */
-export const textLocale = (text: string): 'en' | 'ar' => {
+export const textLocale = (text: string): 'en' | 'ar' | 'fr' => {
   let letters = 0;
   let arabic = 0;
   for (const character of text) {

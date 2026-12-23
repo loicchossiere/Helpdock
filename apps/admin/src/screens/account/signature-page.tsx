@@ -297,7 +297,7 @@ function PreviewBlock({
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
       <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-        {t(`me:signature.${locale}`)}
+        {t(`me:signature.${locale === 'ar' ? 'ar' : 'en'}`)}
       </Typography>
       <Box
         dir={i18n.dir(locale)}

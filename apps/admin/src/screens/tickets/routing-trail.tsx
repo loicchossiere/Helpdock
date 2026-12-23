@@ -50,7 +50,7 @@ export interface RoutingTrailProps {
 }
 
 type Translate = ReturnType<typeof useT>;
-type Locale = 'en' | 'ar';
+type Locale = 'en' | 'ar' | 'fr';
 
 const ACTOR_ICONS: Record<RoutingActor['kind'], LucideIcon> = {
   rule: Zap,
