@@ -16,7 +16,7 @@ permissions:
 
 env:
   IMAGE: ghcr.io/loicchossiere/helpdock
-  TAG: 1.8.0-fr.1
+  TAG: 1.8.0-fr.2
 
 jobs:
   image:

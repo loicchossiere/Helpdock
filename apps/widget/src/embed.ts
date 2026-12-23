@@ -72,11 +72,12 @@ export function defineWidgetElement(options: EmbedOptions): void {
           return;
         }
         const locale = pickLocale(this.getAttribute('locale') ?? options.pageLocale(), 'en');
-        this.#widget = mountWidget(this, { transport: options.createTransport(brand), locale });
+        this.#widget = mountWidget(this, {
+          transport: options.createTransport(brand),
+          locale,
+          identity: pendingIdentity,
+        });
         mounted.add(this.#widget);
-        if (pendingIdentity) {
-          void this.#widget.controller.identify(pendingIdentity).catch(() => undefined);
-        }
         if (pendingArticle) {
           this.#widget.controller.setArticleContext(pendingArticle);
         }

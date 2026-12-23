@@ -384,7 +384,15 @@ export function createRemoteTransport(options: RemoteTransportOptions): WidgetTr
       join(live);
       report('online');
     });
-    live.on('disconnect', () => report('reconnecting'));
+    live.on('disconnect', (reason: string) => {
+      report('reconnecting');
+      // Socket.IO retries a lost connection by itself, but never one the
+      // server closed. The server closes one to have its access judged afresh
+      // (`WidgetHub.disconnectVisitor`), so coming back is up to us.
+      if (reason === 'io server disconnect') {
+        live.connect();
+      }
+    });
     live.on('connect_error', (error: Error & { data?: { code?: string } }) => {
       failedConnects += 1;
       if (FINAL_HANDSHAKE_CODES.has(error.data?.code ?? '')) {

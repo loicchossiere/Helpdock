@@ -77,7 +77,9 @@ describe('the element and the command API', () => {
     await vi.waitFor(() => expect(element.shadowRoot?.querySelector('.hd-window')).toBeNull());
 
     const sessions = transports[0]?.calls.filter((call) => call.method === 'startSession') ?? [];
-    expect(sessions.at(-1)?.args).toEqual([identity]);
+    // Identified from the first session: an anonymous one would withdraw the
+    // verified link and disconnect the visitor's other tabs.
+    expect(sessions.map((call) => call.args)).toEqual([[identity]]);
   });
 
   it('opens with a help center article as the next conversation’s context (M5-08)', async () => {

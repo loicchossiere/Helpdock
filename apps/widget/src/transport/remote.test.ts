@@ -442,6 +442,30 @@ describe('the remote transport', () => {
     expect(live.socket.connect).not.toHaveBeenCalled();
   });
 
+  it.each([
+    ['io server disconnect', 1],
+    ['transport close', 0],
+    ['io client disconnect', 0],
+  ])('after "%s", asks for a new connection %i time(s)', (reason, connects) => {
+    const live = fakeSocket();
+    const transport = createRemoteTransport({
+      apiOrigin: API,
+      brand: BRAND,
+      storage: memoryStore({ [secretKeyFor(BRAND)]: SECRET }),
+      fetch: fakeApi({}).fetch,
+      openSocket: () => live.socket as unknown as LiveSocket,
+      network: null,
+    });
+    const states: ConnectionState[] = [];
+    transport.subscribe(null, { onEvent: () => undefined, onConnection: (s) => states.push(s) });
+    live.fire('connect');
+
+    live.fire('disconnect', reason);
+
+    expect(states).toEqual(['connecting', 'online', 'reconnecting']);
+    expect(live.socket.connect).toHaveBeenCalledTimes(connects);
+  });
+
   it('falls back to SSE after the socket fails to connect, and to REST for typing', async () => {
     const live = fakeSocket();
     const streamed: string[] = [];

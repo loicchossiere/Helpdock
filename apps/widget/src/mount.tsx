@@ -3,13 +3,19 @@ import { direction, translatorFor } from './i18n/catalogs.js';
 import { WidgetController } from './state/controller.js';
 import styles from './styles.css?inline';
 import { registerFonts, resolveScheme, themeCss } from './theme.js';
-import type { WidgetLocale, WidgetTransport } from './transport/types.js';
+import type { SignedIdentity, WidgetLocale, WidgetTransport } from './transport/types.js';
 import { App } from './ui/App.js';
 import { WidgetContext } from './ui/context.js';
 
 export interface MountOptions {
   readonly transport: WidgetTransport;
   readonly locale: WidgetLocale;
+  /**
+   * Who the page already said the visitor is. It has to be known before the
+   * first session: an anonymous one withdraws the visitor's verified link, and
+   * the server then disconnects the widget in every other tab.
+   */
+  readonly identity?: SignedIdentity | null;
 }
 
 export interface MountedWidget {
@@ -53,7 +59,10 @@ export function changesOnly(apply: (css: string) => void): (css: string) => void
 }
 
 /** Renders the widget into `host`'s shadow root and starts talking to the server. */
-export function mountWidget(host: HTMLElement, { transport, locale }: MountOptions): MountedWidget {
+export function mountWidget(
+  host: HTMLElement,
+  { transport, locale, identity }: MountOptions,
+): MountedWidget {
   const root = host.shadowRoot ?? host.attachShadow({ mode: 'open' });
   const dir = direction(locale);
   host.setAttribute('dir', dir);
@@ -91,6 +100,9 @@ export function mountWidget(host: HTMLElement, { transport, locale }: MountOptio
     </WidgetContext.Provider>,
     mountPoint,
   );
+  if (identity) {
+    void controller.identify(identity).catch(() => undefined);
+  }
   void controller.init();
 
   return {
