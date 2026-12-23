@@ -1,0 +1,72 @@
+# Fork only: builds the image with French from the `francais` branch. It is tried
+# before it is published: 1.6.0 starts on an empty database, then this image takes over.
+name: image-francais
+
+on:
+  push:
+    branches: [francais]
+  workflow_dispatch:
+
+concurrency:
+  group: image-francais
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  IMAGE: ghcr.io/loicchossiere/helpdock
+  TAG: 1.8.0-fr.1
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build
+        run: >
+          docker build -f docker/Dockerfile
+          --label org.opencontainers.image.source=https://github.com/loicchossiere/Helpdock
+          --label org.opencontainers.image.revision=${{ github.sha }}
+          -t "$IMAGE:$TAG" .
+
+      - name: Upgrade a 1.6.0 install
+        run: |
+          docker network create hd
+          docker run -d --name postgres --network hd -e POSTGRES_USER=helpdock_owner -e POSTGRES_PASSWORD=owner -e POSTGRES_DB=helpdock pgvector/pgvector:pg17
+          docker run -d --name redis --network hd redis:7-alpine
+          until docker exec postgres pg_isready -h 127.0.0.1 -U helpdock_owner -d helpdock; do sleep 1; done
+          key="$(openssl rand -base64 32)"
+          start() {
+            docker run -d --name api --network hd -p 3000:3000 \
+              -e APP_URL=http://localhost:3000 -e APP_ROLE=api -e NODE_ENV=production -e APP_MASTER_KEY="$key" -e PORT=3000 \
+              -e DATABASE_URL=postgres://helpdock_app:app@postgres:5432/helpdock \
+              -e DATABASE_MIGRATION_URL=postgres://helpdock_owner:owner@postgres:5432/helpdock \
+              -e REDIS_URL=redis://redis:6379 -e S3_ENDPOINT=http://minio:9000 -e S3_REGION=us-east-1 \
+              -e S3_BUCKET=helpdock -e S3_ACCESS_KEY_ID=access -e S3_SECRET_ACCESS_KEY=secret "$1"
+            for _ in $(seq 60); do
+              curl -fsS http://localhost:3000/health && return 0
+              sleep 2
+            done
+            docker logs api
+            return 1
+          }
+          start ghcr.io/docker-hunterpedia/helpdock:1.6.0
+          docker rm -f api
+          start "$IMAGE:$TAG"
+          docker exec postgres psql -U helpdock_owner -d helpdock -tAc "select enum_range(null::locale)" | tee /dev/stderr | grep -q fr
+          curl -fsS http://localhost:3000/widget.js | grep -q 'Joindre un fichier'
+
+      - name: Publish
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$GITHUB_TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker push "$IMAGE:$TAG"
