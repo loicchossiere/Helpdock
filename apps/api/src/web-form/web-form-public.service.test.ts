@@ -27,6 +27,7 @@ describe('megabytes', () => {
   it('isolates the size so Arabic text keeps it in order', () => {
     expect(megabytes(10 * 1024 * 1024)).toBe('⁨10 MB⁩');
     expect(megabytes(2.5 * 1024 * 1024)).toBe('⁨2.5 MB⁩');
+    expect(megabytes(2.5 * 1024 * 1024, 'fr')).toBe('⁨2,5 Mo⁩');
   });
 });
 

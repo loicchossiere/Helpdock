@@ -18,7 +18,7 @@ export function AttachmentView({
   attachment: Attachment;
   conversationId: string | null;
 }) {
-  const { controller, t } = useWidget();
+  const { controller, locale, t } = useWidget();
   const open = async () => {
     if (!conversationId) {
       return;
@@ -60,7 +60,7 @@ export function AttachmentView({
         <bdi class="hd-file-name">{attachment.name}</bdi>
         <span class="hd-caption" dir="ltr">
           {extension ? `${extension} · ` : ''}
-          {formatBytes(attachment.size_bytes)}
+          {formatBytes(attachment.size_bytes, locale)}
         </span>
       </span>
       {conversationId ? (

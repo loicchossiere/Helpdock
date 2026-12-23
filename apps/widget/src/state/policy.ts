@@ -1,4 +1,9 @@
-import type { AttachmentKind, ContentPolicy, KindPolicy } from '../transport/types.js';
+import type {
+  AttachmentKind,
+  ContentPolicy,
+  KindPolicy,
+  WidgetLocale,
+} from '../transport/types.js';
 
 /**
  * The client half of the rich content policy (ARCHITECTURE §9, M4-07). The
@@ -47,18 +52,22 @@ export function acceptList(policy: ContentPolicy): string {
     .join(',');
 }
 
-export function formatBytes(bytes: number): string {
+/** "1.5 MB", or "1,5 Mo" in French, which counts in octets. */
+export function formatBytes(bytes: number, locale: WidgetLocale = 'en'): string {
+  const french = locale === 'fr';
   if (bytes >= 1024 * 1024) {
     const megabytes = bytes / (1024 * 1024);
-    return `${Number.isInteger(megabytes) ? megabytes : megabytes.toFixed(1)} MB`;
+    const size = Number.isInteger(megabytes) ? String(megabytes) : megabytes.toFixed(1);
+    return french ? `${size.replace('.', ',')} Mo` : `${size} MB`;
   }
-  return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+  return `${Math.max(1, Math.round(bytes / 1024))} ${french ? 'Ko' : 'KB'}`;
 }
 
 export function checkFile(
   file: FileLike,
   kind: AttachmentKind,
   policy: KindPolicy,
+  locale: WidgetLocale = 'en',
 ): PolicyProblem | null {
   if (!policy.enabled || !mimeAllowed(file.type, policy.allowed_mime)) {
     return { key: 'attachment.typeRejected', vars: { name: file.name } };
@@ -68,8 +77,8 @@ export function checkFile(
       key: `attachment.tooLarge.${kind}`,
       vars: {
         name: file.name,
-        size: formatBytes(file.size),
-        max: formatBytes(policy.max_bytes),
+        size: formatBytes(file.size, locale),
+        max: formatBytes(policy.max_bytes, locale),
       },
     };
   }
@@ -80,13 +89,14 @@ export function checkFile(
 export function checkFiles(
   files: readonly FileLike[],
   policy: ContentPolicy,
+  locale: WidgetLocale = 'en',
 ): PolicyProblem | null {
   if (files.length > policy.max_attachments_per_message) {
     return { key: 'attachment.tooMany', vars: { max: policy.max_attachments_per_message } };
   }
   for (const file of files) {
     const kind = kindOf(file.type);
-    const problem = checkFile(file, kind, policy[kind]);
+    const problem = checkFile(file, kind, policy[kind], locale);
     if (problem) {
       return problem;
     }

@@ -283,7 +283,7 @@ export class WidgetController {
     if (!config) {
       return;
     }
-    const problem = checkFiles(files, config.content_policy);
+    const problem = checkFiles(files, config.content_policy, this.#state.locale);
     this.#set({ attachmentProblem: problem });
     if (!problem && files.length > 0) {
       this.#queue({
@@ -303,6 +303,7 @@ export class WidgetController {
       { name, type: blob.type, size: blob.size },
       'voice',
       config.content_policy.voice,
+      this.#state.locale,
     );
     this.#set({ attachmentProblem: problem });
     if (!problem) {

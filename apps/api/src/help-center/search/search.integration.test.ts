@@ -199,7 +199,7 @@ describe.skipIf(!hasDocker)(
 
     const write = async (
       sectionId: string,
-      locale: 'en' | 'ar',
+      locale: 'en' | 'ar' | 'fr',
       title: string,
       body: string,
       into?: HcArticle,
@@ -415,6 +415,27 @@ describe.skipIf(!hasDocker)(
           locale: 'ar',
           sectionTitle: 'الاسترداد',
         });
+      });
+
+      it('stems French, elisions and accents included', async () => {
+        const french = { locale: 'fr' as const };
+        const article = await write(
+          refunds.id,
+          'fr',
+          'Délais de l’expédition',
+          'Les commandes sont expédiées sous deux jours ouvrés.',
+        );
+        await runSubscriber();
+
+        expect(await titles('commande', french)).toContain('Délais de l’expédition');
+        expect(await titles('expédition', french)).toContain('Délais de l’expédition');
+        expect(await titles('l’expédition', french)).toContain('Délais de l’expédition');
+        expect((await find('commande', french)).hits[0]?.locale).toBe('fr');
+
+        await ok('PUT', hc(`/articles/${article.id}/versions/fr/status`), tia, {
+          status: 'archived',
+        });
+        await runSubscriber();
       });
 
       it('falls back to the default language for an article with no Arabic version', async () => {

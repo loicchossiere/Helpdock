@@ -899,13 +899,14 @@ describe.skipIf(!hasDocker)('the Telegram channel', () => {
   // ----------------------------------------------------- /start, language
 
   describe('/start and the language pick (M6-04)', () => {
-    const CATALOG_PROMPT = 'Choose your language · اختر لغتك';
+    const CATALOG_PROMPT = 'Choose your language · اختر لغتك · Choisissez votre langue';
     const OWN_PROMPT = 'Acme: pick a language · اختر لغتك';
     const KEYBOARD = {
       inline_keyboard: [
         [
           { text: 'English', callback_data: 'lang:en' },
           { text: 'العربية', callback_data: 'lang:ar' },
+          { text: 'Français', callback_data: 'lang:fr' },
         ],
       ],
     };

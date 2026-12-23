@@ -1717,7 +1717,7 @@ describe.skipIf(!hasDocker)('the chat widget', () => {
       expect(arabic.body.greeting).toBe('مرحباً، كيف نساعدك؟');
       expect(arabic.headers.etag).not.toBe(english.headers.etag);
 
-      const refused = await widget('GET', '/config?locale=fr');
+      const refused = await widget('GET', '/config?locale=de');
       expect(refused.status).toBe(400);
     });
   });

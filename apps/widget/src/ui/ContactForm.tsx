@@ -12,7 +12,7 @@ import { Sentence } from './Sentence.js';
  * ticket answered by email and shows its reference in mono afterwards.
  */
 export function ContactForm() {
-  const { controller, t } = useWidget();
+  const { controller, locale, t } = useWidget();
   const { config, availability } = useWidgetState();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -71,7 +71,7 @@ export function ContactForm() {
 
   const choose = (event: Event) => {
     const picked = [...((event.currentTarget as HTMLInputElement).files ?? [])];
-    const found = checkFiles(picked, config.content_policy);
+    const found = checkFiles(picked, config.content_policy, locale);
     setProblem(found);
     if (!found) {
       setFiles(picked);

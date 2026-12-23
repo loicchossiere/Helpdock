@@ -159,8 +159,10 @@ const MIB = 1024 * 1024;
  * and its unit together and in order (DESIGN §7: numbers inside Arabic text
  * read left to right).
  */
-export const megabytes = (bytes: number): string =>
-  `⁨${String(Math.round((bytes / MIB) * 10) / 10)} MB⁩`;
+export const megabytes = (bytes: number, locale: Locale = 'en'): string => {
+  const size = String(Math.round((bytes / MIB) * 10) / 10);
+  return `⁨${locale === 'fr' ? `${size.replace('.', ',')} Mo` : `${size} MB`}⁩`;
+};
 
 /** The attachments control, worded for the page, or null when the brand takes no files. */
 export const attachmentsFor = (policy: ContentPolicy, locale: Locale): PageAttachments | null => {
@@ -176,11 +178,11 @@ export const attachmentsFor = (policy: ContentPolicy, locale: Locale): PageAttac
   const sizes =
     kinds.length === 2 && policy.image.maxBytes !== policy.file.maxBytes
       ? t('attachments.sizeBoth', {
-          image: megabytes(policy.image.maxBytes),
-          file: megabytes(policy.file.maxBytes),
+          image: megabytes(policy.image.maxBytes, locale),
+          file: megabytes(policy.file.maxBytes, locale),
         })
       : t('attachments.sizeOne', {
-          size: megabytes(Math.max(...kinds.map((kind) => policy[kind].maxBytes))),
+          size: megabytes(Math.max(...kinds.map((kind) => policy[kind].maxBytes)), locale),
         });
   const list = new Intl.ListFormat(locale, { type: 'disjunction' }).format(labels);
 
